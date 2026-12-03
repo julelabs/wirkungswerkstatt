@@ -50,6 +50,7 @@ section { padding-top: clamp(44px, 5vw, 72px); }
 section.leitsatz { padding-top: clamp(28px, 3.5vw, 48px); display: grid; grid-template-columns: minmax(200px, 320px) minmax(0, 1fr); gap: 8px 48px; align-items: baseline; }
 .leitsatz .aussage { font-size: clamp(20px, 1.9vw, 23px); line-height: 1.5; max-width: 34em; margin-top: 0; }
 @media (max-width: 680px) { section.leitsatz { grid-template-columns: 1fr; } }
+section.leitsatz + section.leitsatz { padding-top: clamp(22px, 2.6vw, 34px); }
 
 .wende { position: relative; perspective: 1400px; cursor: pointer; transition: transform .3s var(--ease); }
 .wende .dreh { display: grid; height: 100%; transform-style: preserve-3d; transition: transform .7s var(--ease); }
@@ -140,3 +141,70 @@ section.leitsatz { padding-top: clamp(28px, 3.5vw, 48px); display: grid; grid-te
 .weiter:hover { transform: translateY(-3px); border-color: var(--blau); box-shadow: 0 18px 40px rgba(54,52,157,.13); }
 .weiter:hover .pfeil { transform: translateX(6px); }
 .start-link { margin-top: 22px; }
+
+@media (prefers-reduced-motion: no-preference) { html:has(body.ueberblick) { scroll-behavior: smooth; } }
+
+.ueberblick .themenwort, .ueberblick .kachel h2, .ueberblick .weiter strong {
+  font-family: var(--display); font-weight: 700; font-size: clamp(21px, 1.9vw, 24px); line-height: 1.2; letter-spacing: -0.02em; color: var(--blau);
+}
+
+.kopfsatz { font-family: var(--display); font-weight: 300; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.45; letter-spacing: -0.01em; color: var(--fg); max-width: 28em; margin-top: 18px; }
+
+.kacheln { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px); margin-top: clamp(32px, 4.4vw, 56px); }
+.kacheln > li { display: flex; }
+.kachel { flex: 1; display: flex; flex-direction: column; background: var(--weiss); border: 1.5px solid var(--line); border-radius: 14px; padding: clamp(22px, 2.2vw, 28px); text-decoration: none; transition: transform .3s var(--ease), border-color .3s var(--ease), box-shadow .3s var(--ease); }
+.kachel .zeichen { width: 60px; height: 60px; margin-bottom: 22px; flex: none; }
+.kachel .zeichen .akzent { transition: transform .3s var(--ease); transform-box: fill-box; transform-origin: center; }
+.kachel h2 { margin-bottom: 8px; white-space: nowrap; }
+.kachel p { color: var(--fg-2); }
+
+.kachel .hin { margin-top: auto; padding-top: 26px; font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.4; color: var(--blau); }
+.kachel .hin svg { display: inline-block; width: 18px; height: 18px; margin-left: 6px; vertical-align: -4px; transition: transform .3s var(--ease); }
+a.kachel:hover, a.kachel:focus-visible { transform: translateY(-4px); border-color: var(--blau); box-shadow: 0 18px 40px rgba(54,52,157,.13); }
+a.kachel:hover .hin svg, a.kachel:focus-visible .hin svg { transform: translateY(5px); }
+a.kachel:hover .zeichen .akzent, a.kachel:focus-visible .zeichen .akzent { transform: scale(1.18); }
+a.kachel:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; border-radius: 14px; }
+@media (max-width: 900px) {
+  .kacheln { grid-template-columns: minmax(0, 1fr); }
+  .kachel h2 { white-space: normal; }
+}
+@media (prefers-reduced-motion: reduce) { a.kachel:hover, a.kachel:focus-visible { transform: none; } }
+
+.ueberblick main > section { padding-top: clamp(40px, 4.4vw, 58px); padding-bottom: clamp(40px, 4.4vw, 58px); scroll-margin-top: 0; }
+.ueberblick .kacheln + section { margin-top: clamp(56px, 6vw, 88px); }
+.abschnitt-zeichen { display: block; width: 48px; height: 48px; margin-bottom: 16px; }
+
+.punkte { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 30em)); column-gap: 56px; row-gap: 28px; margin-top: 30px; }
+.punkte .titel-zeile { display: block; font-family: var(--display); font-weight: 700; font-size: 17.5px; line-height: 1.35; color: var(--blau); }
+.punkte p { margin-top: 4px; color: var(--fg); }
+@media (max-width: 760px) { .punkte { grid-template-columns: minmax(0, 1fr); } }
+
+.ueberblick .feld { font-size: 15px; line-height: 1.35; }
+.ueberblick .weiter small { font-size: 15px; }
+.ueberblick .venn text { font-size: 15px; }
+.punkte.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 36px; }
+@media (max-width: 1080px) { .punkte.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 56px; } }
+@media (max-width: 760px) { .punkte.vier { grid-template-columns: minmax(0, 1fr); } }
+
+.kette { --zeilen: 4; position: relative; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(var(--zeilen), auto); column-gap: clamp(28px, 3.4vw, 48px); margin-top: clamp(30px, 3.4vw, 44px); padding-top: 36px; }
+.kette::before { content: ''; position: absolute; left: 8px; right: 4px; top: 8px; border-top: 2.25px solid var(--blau-40); }
+.kette::after { content: ''; position: absolute; right: 3px; top: 3.5px; width: 10px; height: 10px; border-top: 2.25px solid var(--blau); border-right: 2.25px solid var(--blau); border-radius: 1px; transform: rotate(45deg); }
+.kette > li { position: relative; display: grid; grid-row: span var(--zeilen); grid-template-rows: subgrid; align-content: start; }
+.kette > li::before { content: ''; position: absolute; left: 0; top: -36px; width: 17px; height: 17px; border-radius: 50%; background: var(--grund); border: 2.25px solid var(--blau); }
+.kette .deutsch { font-family: var(--display); font-weight: 600; font-size: 17.5px; line-height: 1.35; color: var(--fg); margin-top: 6px; }
+.kette .frage { margin-top: 18px; max-width: 22em; }
+.kette .urteil { margin-top: 18px; max-width: 22em; }
+.kette .urteil .titel-zeile { display: block; font-family: var(--display); font-weight: 700; font-size: 17.5px; line-height: 1.35; color: var(--blau); }
+.kette .urteil p { margin-top: 4px; color: var(--fg-2); }
+@media (max-width: 860px) {
+  .kette { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 32px; padding-top: 0; padding-left: 40px; }
+  .kette::before { right: auto; bottom: 6px; border-top: 0; border-left: 2.25px solid var(--blau-40); }
+  .kette::after { right: auto; left: 3.5px; top: auto; bottom: 3px; transform: rotate(135deg); }
+  .kette > li { grid-row: auto; grid-template-rows: none; }
+  .kette > li::before { left: -40px; top: 2px; }
+}
+
+.ueberblick .aussage.danach { font-size: clamp(20px, 2.2vw, 25px); max-width: 30em; margin-top: clamp(32px, 3.6vw, 44px); }
+
+.unterteil { margin-top: clamp(48px, 5.4vw, 72px); }
+@media (min-width: 681px) { .ueberblick .kreise { grid-template-columns: minmax(0, 1fr) clamp(200px, 22vw, 260px); } }
