@@ -22,6 +22,11 @@
   }
 
   #arbeiten .def .klapp { margin-top: 34px; }
+
+  @media (min-width: 901px) {
+    #arbeiten .punkte.drei-spalten { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto; column-gap: 40px; row-gap: 0; }
+    #arbeiten .punkte.drei-spalten > li { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  }
   #arbeiten .absatz b { font-family: var(--display); font-weight: 700; color: var(--blau); }
 
   #arbeiten .definition { background: var(--blau-10); border-top: 0; border-radius: 14px; padding: clamp(22px, 2.4vw, 30px); max-width: 46em; margin-top: 18px; }
@@ -136,12 +141,11 @@
       <h2>Wirkungsorientiert arbeiten</h2>
 
       <p class="absatz">Fast alles, was ihr tut, kommt am Ende bei Bürgerinnen und Bürgern oder bei Unternehmen an. Wirkungsorientierung beginnt deshalb nicht bei der Frage <b>„Was wollen wir tun?“</b>, sondern bei <b>„Was soll sich verändern?“</b></p>
-      <p class="absatz">Wenn ihr diese Veränderung zuerst beschreibt, könnt ihr anschließend besser entscheiden, welche Vorhaben und Maßnahmen dazu beitragen können und woran ihr unterwegs erkennt, ob ihr auf dem richtigen Weg seid.</p>
-      <ul class="punkte" role="list">
-        <li><span class="titel-zeile">Vom gewünschten Zustand aus denken</span><p>Beschreibt zuerst, was für Bürgerinnen und Bürger, Unternehmen, die Verwaltung oder andere Zielgruppen anders sein soll. So entsteht ein gemeinsamer Bezugspunkt für die weitere Planung.</p></li>
-        <li><span class="titel-zeile">Entscheidungen daran ausrichten</span><p>Nicht alles kann gleichzeitig passieren. Die angestrebte Wirkung hilft dabei, Vorhaben und Maßnahmen zu vergleichen, Schwerpunkte zu setzen und Ressourcen gezielter einzusetzen.</p></li>
-        <li><span class="titel-zeile">Unterwegs überprüfen und lernen</span><p>Ob eine Maßnahme tatsächlich die gewünschte Veränderung auslöst, zeigt sich oft erst in der Umsetzung. Deshalb schaut ihr regelmäßig darauf, was passiert, und passt euer Vorgehen an, wenn neue Erkenntnisse dazukommen.</p></li>
-        <li><span class="titel-zeile">Das passende Werkzeug wählen</span><p>Wirkungsorientierung ist keine einzelne Methode. Je nach Frage und Vorhaben helfen unterschiedliche Werkzeuge: zum Beispiel eine Theory of Change, Indikatoren, die Wirkungstreppe oder OKR.</p></li>
+      <p class="absatz">Wenn ihr diese Veränderung zuerst beschreibt, könnt ihr besser entscheiden, was dazu beitragen kann, und unterwegs prüfen, ob ihr auf dem richtigen Weg seid.</p>
+      <ul class="punkte drei-spalten" role="list">
+        <li><span class="titel-zeile">Vom gewünschten Zustand aus denken</span><p>Beschreibt, was für Bürgerinnen und Bürger, Unternehmen, die Verwaltung oder andere Zielgruppen anders sein soll. So habt ihr alle denselben Bezugspunkt.</p></li>
+        <li><span class="titel-zeile">Entscheiden, lernen, nachsteuern</span><p>Wenn ihr wisst, was sich verändern soll, könnt ihr leichter Schwerpunkte setzen. Während der Umsetzung schaut ihr darauf, was tatsächlich passiert, und passt euer Vorgehen bei Bedarf an.</p></li>
+        <li><span class="titel-zeile">Das passende Werkzeug wählen</span><p>Wirkungsorientierung ist keine einzelne Methode. Je nach Frage und Vorhaben helfen unterschiedliche Werkzeuge, etwa die Wirkungstreppe, Indikatoren, eine Theory of Change oder OKR.</p></li>
       </ul>
       <div class="def">
         <button type="button" class="weg klapp" id="def-weg" aria-expanded="false" aria-controls="definition"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><span class="text">Die ausführliche Definition</span></button>
@@ -179,13 +183,13 @@
       <div class="begriffe" id="begriffe-raster">
 
         <h3 class="begriff"><button type="button" aria-expanded="false" aria-controls="erkl-ziel"><span class="zeile-wort"><span class="wort">Ziel</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="deutsch">Was erreicht sein soll.</span></button></h3>
-        <div class="erklaerung" id="erkl-ziel" hidden><p><b>Ziel.</b> Der Zustand, der erreicht sein soll, wenn euer Vorhaben gewirkt hat. Er beschreibt, was dann für die Zielgruppe anders ist, nicht, was ihr dafür tut.</p></div>
+        <div class="erklaerung" id="erkl-ziel" hidden><p><b>Ziel.</b> Der Zustand, den ihr mit eurem Vorhaben erreichen wollt. Er beschreibt, was dann für die Zielgruppe anders ist, nicht, was ihr dafür tut.</p></div>
 
         <h3 class="begriff"><button type="button" aria-expanded="false" aria-controls="erkl-zielgruppe"><span class="zeile-wort"><span class="wort">Zielgruppe</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="deutsch">Für wen sich etwas ändern soll.</span></button></h3>
         <div class="erklaerung" id="erkl-zielgruppe" hidden><p><b>Zielgruppe.</b> Die Menschen oder Stellen, bei denen sich durch euer Vorhaben etwas ändern soll. Je enger ihr sie fasst, desto genauer könnt ihr sagen, was sich für sie ändern soll: „kleine Unternehmen, die zum ersten Mal eine Förderung beantragen“ statt „die Wirtschaft“.</p></div>
 
         <h3 class="begriff"><button type="button" aria-expanded="false" aria-controls="erkl-massnahme"><span class="zeile-wort"><span class="wort">Maßnahme</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="deutsch">Was ihr tut und was ihr dafür einsetzt.</span></button></h3>
-        <div class="erklaerung" id="erkl-massnahme" hidden><p><b>Maßnahme.</b> Ein konkretes Vorhaben, Projekt oder Instrument, etwa ein Förderprogramm, eine Kampagne oder ein Gesetz, mit dem ein Ziel erreicht werden soll. Was ihr dafür einsetzt, also Geld, Arbeitszeit, Netzwerke und Fachwissen, heißt Input.</p></div>
+        <div class="erklaerung" id="erkl-massnahme" hidden><p><b>Maßnahme.</b> Ein konkretes Vorhaben, Projekt oder Instrument, etwa ein Förderprogramm, eine Kampagne oder ein Gesetz, mit dem ihr ein Ziel erreichen wollt. Was ihr dafür einsetzt, also Geld, Arbeitszeit, Netzwerke und Fachwissen, heißt Input.</p></div>
 
         <h3 class="begriff"><button type="button" aria-expanded="false" aria-controls="erkl-output"><span class="zeile-wort"><span class="wort">Output</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="deutsch">Was wir liefern.</span></button></h3>
         <div class="erklaerung" id="erkl-output" hidden><p><b>Output.</b> Woran ihr arbeitet und was ihr anbietet, und ob es bei der Zielgruppe ankommt.</p></div>
@@ -194,7 +198,7 @@
         <div class="erklaerung" id="erkl-outcome" hidden><p><b>Outcome.</b> Was die Menschen mit dem Angebot anders machen als vorher.</p></div>
 
         <h3 class="begriff"><button type="button" aria-expanded="false" aria-controls="erkl-impact"><span class="zeile-wort"><span class="wort">Impact</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="deutsch">Wozu das darüber hinaus beiträgt.</span></button></h3>
-        <div class="erklaerung" id="erkl-impact" hidden><p><b>Impact.</b> Die Veränderung in der Gesellschaft, zu der euer Vorhaben einen Beitrag leistet, neben vielem anderen.</p></div>
+        <div class="erklaerung" id="erkl-impact" hidden><p><b>Impact.</b> Die Veränderung in der Gesellschaft, zu der euer Vorhaben beiträgt, neben vielem anderen.</p></div>
 
         <h3 class="begriff"><button type="button" aria-expanded="false" aria-controls="erkl-modell"><span class="zeile-wort"><span class="wort">Wirkungsmodell</span><span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="deutsch">Wie aus unserer Arbeit Wirkung wird.</span></button></h3>
         <div class="erklaerung" id="erkl-modell" hidden><p><b>Wirkungsmodell.</b> Ein Wirkungsmodell zeigt, wie aus dem, was ihr tut, eine Veränderung werden soll. Hier arbeitet ihr mit der <a href="wirkungstreppe.html">Wirkungstreppe</a> (nach Phineo): Sie zerlegt den Weg in Stufen, die ihr gemeinsam nacheinander durchdenken könnt. So werden auch die kleinen Schritte dazwischen sichtbar. Das IOOI-Modell und die Theory of Change sind andere Formen desselben Gedankens.</p></div>
