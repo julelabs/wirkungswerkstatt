@@ -213,7 +213,8 @@ a.kachel:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; bo
 .lesespalte main > section .absatz, .lesespalte main > section .aussage { max-width: none; }
 .lesespalte .kette { column-gap: 28px; }
 .lesespalte .punkte.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 40px; }
-@media (min-width: 681px) { .lesespalte .kreise { grid-template-columns: minmax(0, 1fr) 190px; gap: 24px 40px; } }
+
+@media (min-width: 681px) { .lesespalte .kreise { grid-template-columns: minmax(0, 1fr) 240px; gap: 24px 40px; align-items: center; } }
 .buehne { background: var(--weiss); border-radius: 14px; padding: 40px 24px; margin-top: 32px; }
 .buehne > .kette, .buehne > .punkte { margin-top: 0; }
 .buehne > .kette > li::before { background: var(--weiss); }
