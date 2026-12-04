@@ -24,8 +24,11 @@
   .stufe .nr { display: block; font-family: var(--display); font-weight: 300; font-size: 24px; line-height: 1; color: var(--blau); margin-bottom: 6px; }
   .stufe .frage { display: block; font-size: 15px; line-height: 1.35; color: var(--fg-2); }
   .ebenen-zeile { display: grid; margin-top: 18px; }
-  .ebene { padding-right: 12px; margin-left: 12px; }
+
+  .ebene { position: relative; padding: 14px 12px 0; }
+  .ebene::before { content: ''; position: absolute; top: 0; left: 3px; width: calc(var(--linie, 100%) - 6px); border-top: 2.25px solid var(--blau-40); border-radius: 2px; }
   .ebene b { display: block; }
+  .ebene span { hyphens: manual; }
   .ebene span { display: block; margin-top: 4px; font-family: var(--display); font-weight: 600; font-size: 15px; line-height: 1.35; color: var(--fg); }
 
   .ueberblick .wende .deutsch { font-size: 17.5px; }
@@ -48,7 +51,8 @@
     .stufe .nr { margin: 0; }
     .stufe .frage { font-size: 17.5px; }
     .ebenen-zeile { grid-template-columns: 1fr !important; gap: 14px; margin-top: 26px; }
-    .ebene { grid-column: auto !important; margin-left: 0; }
+    .ebene { grid-column: auto !important; padding: 0; }
+    .ebene::before { display: none; }
   }
 </style>
 </head>
@@ -219,7 +223,7 @@
   var STUFEN = ['Was stecken wir hinein?', 'Was machen wir?', 'Hört unsere Zielgruppe davon?', 'Macht die Zielgruppe mit?', 'Weiß die Zielgruppe, wie es geht?',
                 'Macht die Zielgruppe es anders?', 'Hat die Zielgruppe etwas davon?', 'Wozu trägt das bei?'];
 
-  var EBENEN = [['Input', 'Was wir hineinstecken.', 0, 0], ['Output', 'Was wir liefern.', 1, 3], ['Outcome', 'Was sich bei der Zielgruppe verändert.', 4, 6], ['Impact', 'Wozu das darüber hinaus beiträgt.', 7, 7]];
+  var EBENEN = [['Input', 'Was wir hinein&shy;stecken.', 0, 0], ['Output', 'Was wir liefern.', 1, 3], ['Outcome', 'Was sich bei der Zielgruppe verändert.', 4, 6], ['Impact', 'Wozu das darüber hinaus beiträgt.', 7, 7]];
 
   var g = { fuss: 150, hoch: 360, boden: 350, erste: 30, stieg: 30 };
   var B = 90, x = function (i) { return g.fuss + i * B; }, y = function (i) { return g.boden - g.erste - i * g.stieg; };
@@ -236,9 +240,12 @@
   });
   h += '</ol></div>';
 
-  var spalten = g.fuss + 'fr repeat(8, ' + B + 'fr) ' + (1000 - g.fuss - 8 * B) + 'fr';
+  var spalten = 'minmax(0, ' + g.fuss + 'fr) repeat(8, minmax(0, ' + B + 'fr)) minmax(0, ' + (1000 - g.fuss - 8 * B) + 'fr)';
   h += '<div class="ebenen-zeile" style="grid-template-columns:' + spalten + '">' + EBENEN.map(function (e) {
-    return '<p class="ebene" style="grid-column:' + (e[2] + 2) + ' / ' + (e[0] === 'Impact' ? '-1' : (e[3] + 3)) + '"><b class="themenwort">' + e[0] + '</b><span>' + e[1] + '</span></p>';
+
+    var bisRand = e[0] === 'Impact', rest = 1000 - g.fuss - 8 * B;
+    var linie = bisRand ? ' --linie:' + (B / (B + rest) * 100).toFixed(2) + '%;' : '';
+    return '<p class="ebene" style="grid-column:' + (e[2] + 2) + ' / ' + (bisRand ? '-1' : (e[3] + 3)) + ';' + linie + '"><b class="themenwort">' + e[0] + '</b><span>' + e[1] + '</span></p>';
   }).join('') + '</div>';
   document.getElementById('treppe-bild').innerHTML = h;
 })();
