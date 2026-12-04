@@ -234,12 +234,20 @@
 
   var MERKER = 'wirkungstreppe-vorarbeit';
   function nurEintraege(a) { return (a || []).filter(function (e) { return e && e.text; }).map(function (e) { var o = { text: String(e.text) }; if (e.zahlen !== undefined) o.zahlen = e.zahlen; return o; }); }
+
+  function neueKennung() {
+    var z = 'abcdefghijklmnopqrstuvwxyz0123456789', k = 'wt-';
+    for (var i = 0; i < 6; i++) k += z.charAt(Math.floor(Math.random() * z.length));
+    return k;
+  }
   try {
     var gemerkt = JSON.parse(sessionStorage.getItem(MERKER) || 'null');
-    if (gemerkt) { S.name = gemerkt.name || ''; S.zielgruppe = gemerkt.zielgruppe || ''; S.einsatz = nurEintraege(gemerkt.einsatz); S.tun = nurEintraege(gemerkt.tun); S.anders = nurEintraege(gemerkt.anders); S.merken = nurEintraege(gemerkt.merken); }
+    if (gemerkt) { S.name = gemerkt.name || ''; S.zielgruppe = gemerkt.zielgruppe || ''; S.einsatz = nurEintraege(gemerkt.einsatz); S.tun = nurEintraege(gemerkt.tun); S.anders = nurEintraege(gemerkt.anders); S.merken = nurEintraege(gemerkt.merken);
+      if (/^wt-[a-z0-9]{6}$/.test(gemerkt.kennung || '')) S.kennung = gemerkt.kennung; }
   } catch (e) {}
+  if (!S.kennung) S.kennung = neueKennung();
   function eingabenMerken() {
-    try { sessionStorage.setItem(MERKER, JSON.stringify({ name: S.name, zielgruppe: S.zielgruppe, einsatz: nurEintraege(S.einsatz), tun: nurEintraege(S.tun), anders: nurEintraege(S.anders), merken: nurEintraege(S.merken) })); } catch (e) {}
+    try { sessionStorage.setItem(MERKER, JSON.stringify({ name: S.name, zielgruppe: S.zielgruppe, einsatz: nurEintraege(S.einsatz), tun: nurEintraege(S.tun), anders: nurEintraege(S.anders), merken: nurEintraege(S.merken), kennung: S.kennung })); } catch (e) {}
   }
   addEventListener('pagehide', eingabenMerken);
   document.addEventListener('visibilitychange', function () { if (document.hidden) eingabenMerken(); });
@@ -907,18 +915,33 @@
   var umbruch;
   window.addEventListener('resize', function () { clearTimeout(umbruch); umbruch = setTimeout(function () { zeichne(); zgEinpassen(); }, 120); });
 
+  function vorarbeitAlsStand(v, kennung, zeit) {
+    function liste(a, praefix, mitZahlen) {
+      var aus = [];
+      (a || []).forEach(function (e) {
+        var t = String((e && e.text) || '').trim();
+        if (!t) return;
+        var o = { id: praefix + (aus.length + 1), text: t };
+        if (mitZahlen) o.zahlen = String(e.zahlen || '');
+        aus.push(o);
+      });
+      return aus;
+    }
+    return {
+      format: 'wirkungstreppe-stand', schema: 1, kennung: kennung, status: 'eingang',
+      vorhaben: String(v.name || '').trim(), zielgruppe: String(v.zielgruppe || '').trim(),
+      vorarbeit: { abgegeben: zeit, einsatz: liste(v.einsatz, 'e'), tun: liste(v.tun, 't'), anders: liste(v.anders, 'a'), merken: liste(v.merken, 'm', true) },
+      karten: [], indikatoren: [], zeiten: { angelegt: zeit }
+    };
+  }
+
   function alsDatei() {
     aufraeumen();
-    var z = ['Vorarbeit für die ' + WW, '', 'Vorhaben: ' + (S.name || 'noch ohne Namen'), 'für: ' + (S.zielgruppe || 'noch offen'), ''];
-    KEYS.forEach(function (k, i) {
-      z.push(WORTE[i] + ':');
-      if (!S[k].length) z.push('  noch nichts eingetragen');
-      S[k].forEach(function (e) { z.push('  · ' + e.text + (k === 'merken' ? ' (' + STAND[e.zahlen || ''].replace('?', ': offen') + ')' : '')); });
-      z.push('');
-    });
+    eingabenMerken();
+    var stand = vorarbeitAlsStand(S, S.kennung, new Date().toISOString());
     var a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([z.join('\n')], { type: 'text/plain;charset=utf-8' }));
-    a.download = 'Vorarbeit ' + (S.name || 'Vorhaben').replace(/[\\/:*?"<>|]/g, '') + '.txt';
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(stand, null, 2) + '\n'], { type: 'application/json;charset=utf-8' }));
+    a.download = 'Vorarbeit ' + (S.name || 'Vorhaben').replace(/[\\/:*?"<>|]/g, '') + '.json';
     document.body.appendChild(a); a.click(); a.remove();
   }
 
