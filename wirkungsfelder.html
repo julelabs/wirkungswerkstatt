@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wirkungsfelder: Wozu trägt euer Vorhaben bei? (Entwurf)</title>
+<link rel="stylesheet" href="gemeinsam.css">
+<link rel="stylesheet" href="unterseiten.css">
+
+<style>
+
+  .buchstabe { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; border: 2.25px solid var(--blau); font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; color: var(--blau); background: var(--weiss); transition: background-color .3s var(--ease); }
+  .kachel .wirkfeld { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--fg-muted); margin-bottom: 4px; }
+  .wirkungsfeld .buchstabe { width: 48px; height: 48px; font-size: 17.5px; margin-bottom: 16px; background: var(--grund); }
+  .wirkungsfeld:target .buchstabe { background: var(--minze); }
+  a.kachel:hover .buchstabe, a.kachel:focus-visible .buchstabe { background: var(--minze); }
+
+  .kacheln.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kacheln.vier .kachel h2 { white-space: normal; }
+  @media (max-width: 900px) { .kacheln.vier { grid-template-columns: minmax(0, 1fr); } }
+
+  .wirkungsfeld .wirkfeld { font-family: var(--display); font-weight: 600; font-size: 15px; color: var(--fg-muted); margin-bottom: 4px; }
+  .wirkungsfeld .aussage { margin-top: 12px; }
+  .wirkungsfeld .text p + p { margin-top: 12px; }
+  .wirkungsfeld { scroll-margin-top: 24px; transition: background-color .4s var(--ease); border-radius: 14px; }
+
+  .wirkungsfeld:target { background: var(--weiss); padding-left: 24px; padding-right: 24px; }
+  @media (min-width: 900px) { .lesespalte main > .wirkungsfeld:target { margin-left: auto; margin-right: auto; max-width: 856px; padding-left: 48px; padding-right: 48px; } }
+  .stand-zeile { margin-top: 26px; font-size: 15px; color: var(--fg-muted); }
+
+  .kachel.ohne-link .hin.folgt { font-weight: 600; color: var(--fg-muted); }
+  .kachel.ohne-link:target { border-color: var(--blau); }
+  .kachel.ohne-link { scroll-margin-top: 24px; }
+
+  .zeichnung.ohne * { transition: none !important; }
+  .zeichnung { display: block; overflow: visible; --hinter: var(--grund); }
+  .kachel .zeichnung { width: 60px; height: 60px; margin-bottom: 22px; --hinter: var(--weiss); }
+  .wirkungsfeld .zeichnung { width: 64px; height: 64px; margin-bottom: 14px; }
+  .wirkungsfeld:target .zeichnung { --hinter: var(--weiss); }
+  .zeichnung .hinter { fill: var(--hinter); }
+  .zeichnung .zieh { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .9s var(--ease) calc(var(--t, 0s) + var(--versatz, 0s)); }
+  .zeichnung .auf { transform-box: fill-box; transform-origin: center; transition: transform .5s var(--ease) calc(var(--t, 0s) + var(--versatz, 0s)), opacity .4s var(--ease) calc(var(--t, 0s) + var(--versatz, 0s)); }
+  .zeichnung .gleit { transform-box: fill-box; transform-origin: center; transition: transform .8s var(--ease) calc(var(--t, 0s) + var(--versatz, 0s)), opacity .5s var(--ease) calc(.25s + var(--t, 0s) + var(--versatz, 0s)); }
+
+  .zeichnung .weg { opacity: 0; }
+  .zeichnung .a-h1 { transform: translate(0, 0); }
+  .zeichnung .b-blatt { transform: translate(18px, 2px) scale(.45); }
+
+  html.bewegt .zeichnung:not(.an) .zieh { stroke-dashoffset: 1; }
+  html.bewegt .zeichnung:not(.an) .auf { transform: scale(0); opacity: 0; }
+  html.bewegt .zeichnung:not(.an) .weg { opacity: 1; }
+  html.bewegt .zeichnung:not(.an) .a-h1 { transform: translate(-8px, -8px); }
+  html.bewegt .zeichnung:not(.an) .a-h2 { transform: translate(-4px, -4px); }
+  html.bewegt .zeichnung:not(.an) .b-blatt { transform: none; }
+  @media (prefers-reduced-motion: reduce) { .zeichnung * { transition: none !important; } }
+</style>
+</head>
+<body class="ueberblick lesespalte">
+<div class="blatt">
+
+  <header class="top">
+    <a class="weg" href="wirkungstreppe.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Wirkungstreppe</span></a>
+    <p class="kontakt"><a class="weg" href="wer-macht-was.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10h-8l-4.5 3.5v-3.5H5z"/></svg></span><span class="text">Wer macht was?</span></a></p>
+  </header>
+
+  <main id="inhalt">
+
+    <div class="hero">
+      <div>
+        <h1>Wozu trägt euer Vorhaben bei?</h1>
+        <p class="kopfsatz" id="kopfsatz"></p>
+      </div>
+      <div class="bild">
+        <svg class="strich" viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="44" width="48" height="10" rx="3"/><rect x="14" y="32" width="36" height="10" rx="3"/><rect x="20" y="20" width="24" height="10" rx="3"/><rect class="akzent" x="26" y="8" width="12" height="10" rx="3"/></svg>
+      </div>
+    </div>
+
+    <ul class="kacheln vier" role="list" aria-label="Die vier Wirkungsfelder" id="kacheln"></ul>
+
+  </main>
+
+  <div class="weiter-zone">
+    <a class="weg start-link" href="wirkungstreppe.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Zurück zur Wirkungstreppe</span></a>
+  </div>
+
+</div>
+<script src="wirkungsfelder.js"></script>
+<script>
+
+(function () {
+  'use strict';
+  var W = window.Wirkungsfelder;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  var PFEIL = '<svg class="strich" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
+
+  var ZEICHNUNG = {
+    'staatsmodernisierung':
+      '<g class="gleit weg a-h1"><rect class="hinter" x="17" y="9" width="30" height="40" rx="3"/></g>' +
+      '<g class="gleit weg a-h2" style="--t:.05s"><rect class="hinter" x="17" y="9" width="30" height="40" rx="3"/></g>' +
+      '<rect class="hinter" x="17" y="9" width="30" height="40" rx="3"/>' +
+      '<path class="zieh" pathLength="1" style="--t:.5s" d="M23 19h18"/><path class="zieh" pathLength="1" style="--t:.6s" d="M23 26h12"/>' +
+      '<g class="auf" style="--t:.8s"><circle class="akzent" cx="45" cy="47" r="8"/><path d="M41.5 47l2.5 2.5 5-5.5"/></g>',
+    'verwaltungsdigitalisierung':
+      '<rect x="32" y="7" width="24" height="48" rx="5"/><path d="M40 12h8"/>' +
+      '<rect class="akzent auf" style="--t:.75s" x="36" y="18" width="16" height="11" rx="2"/>' +
+      '<path class="zieh" pathLength="1" style="--t:.85s" d="M37 35h14"/><path class="zieh" pathLength="1" style="--t:.95s" d="M37 41h9"/>' +
+      '<g class="gleit weg b-blatt"><path class="hinter" d="M8 17h14l5 5v22H8z"/><path d="M22 17v5h5"/><path d="M12 28h11M12 33h11M12 38h7"/></g>',
+    'digitale-netze':
+      [['12 48', '32 34', 0], ['32 54', '32 34', .1], ['52 46', '32 34', .2], ['18 22', '32 34', .3], ['46 20', '32 34', .4],
+       ['12 48', '18 22', .5], ['18 22', '46 20', .6], ['46 20', '52 46', .7], ['52 46', '32 54', .8], ['32 54', '12 48', .9]]
+        .map(function (l) { return '<path class="zieh" pathLength="1" style="--t:' + l[2] + 's" d="M' + l[0] + 'L' + l[1] + '"/>'; }).join('') +
+      [[12, 48, .2], [32, 54, .3], [52, 46, .4], [18, 22, .5], [46, 20, .6]]
+        .map(function (k) { return '<circle class="hinter auf" style="--t:' + k[2] + 's" cx="' + k[0] + '" cy="' + k[1] + '" r="4"/>'; }).join('') +
+      '<circle class="akzent auf" style="--t:.9s" cx="32" cy="34" r="6"/>',
+    'souveraenitaet-ki':
+      '<rect class="zieh hinter" pathLength="1" x="18" y="18" width="28" height="28" rx="4"/>' +
+      '<path class="zieh" pathLength="1" style="--t:0.30s" d="M24 11V18"/><path class="zieh" pathLength="1" style="--t:0.33s" d="M24 46V53"/><path class="zieh" pathLength="1" style="--t:0.36s" d="M11 24H18"/><path class="zieh" pathLength="1" style="--t:0.39s" d="M46 24H53"/><path class="zieh" pathLength="1" style="--t:0.42s" d="M32 11V18"/><path class="zieh" pathLength="1" style="--t:0.45s" d="M32 46V53"/><path class="zieh" pathLength="1" style="--t:0.48s" d="M11 32H18"/><path class="zieh" pathLength="1" style="--t:0.51s" d="M46 32H53"/><path class="zieh" pathLength="1" style="--t:0.54s" d="M40 11V18"/><path class="zieh" pathLength="1" style="--t:0.57s" d="M40 46V53"/><path class="zieh" pathLength="1" style="--t:0.60s" d="M11 40H18"/><path class="zieh" pathLength="1" style="--t:0.63s" d="M46 40H53"/>' +
+      '<path class="akzent auf" style="--t:.85s" d="M32 23c1 6 3 8 9 9-6 1-8 3-9 9-1-6-3-8-9-9 6-1 8-3 9-9z"/>'
+  };
+  function zeichnung(f) { return '<svg class="zeichnung strich" viewBox="0 0 64 64" aria-hidden="true">' + ZEICHNUNG[f.schluessel] + '</svg>'; }
+
+  document.getElementById('kopfsatz').textContent = W.leitsatz + ': Dafür arbeitet das Haus in vier Wirkungsfeldern, die aufeinander aufbauen.';
+
+  var oeffentlich = !W.felder.every(function (f) { return f.text && f.text.length; });
+  document.getElementById('kacheln').innerHTML = W.felder.map(function (f) {
+    var innen = zeichnung(f) + '<p class="wirkfeld">Wirkfeld ' + f.buchstabe + '</p>' +
+      '<h2>' + esc(f.name) + '</h2><p>' + esc(f.versprechen) + '.</p>';
+    return oeffentlich
+      ? '<li><div class="kachel ohne-link" id="' + f.schluessel + '">' + innen + '<span class="hin folgt">Text folgt</span></div></li>'
+      : '<li><a class="kachel" href="#' + f.schluessel + '">' + innen + '<span class="hin">Lesen ' + PFEIL + '</span></a></li>';
+  }).join('');
+
+  var h = oeffentlich ? '' : W.felder.map(function (f) {
+    return '<section class="wirkungsfeld" id="' + f.schluessel + '" aria-labelledby="t-' + f.schluessel + '">' +
+      zeichnung(f) +
+      '<p class="wirkfeld">Wirkfeld ' + f.buchstabe + '</p>' +
+      '<h2 id="t-' + f.schluessel + '">' + esc(f.name) + '</h2>' +
+      '<p class="aussage">' + esc(f.versprechen) + '.</p>' +
+      '<div class="text">' + f.text.map(function (t) { return '<p class="absatz">' + esc(t) + '</p>'; }).join('') + '</div>' +
+      '</section>';
+  }).join('');
+  if (!oeffentlich) h += '<section class="wirkungsfeld messen" id="messen"><h2>' + esc(W.messen.titel) + '</h2><p class="absatz">' + esc(W.messen.text) + '</p>' +
+    '<p class="stand-zeile">Wortlaut aus dem Zielbild des Hauses, ' + esc(W.stand) + '.</p></section>';
+  document.getElementById('inhalt').insertAdjacentHTML('beforeend', h);
+
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!still && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('bewegt');
+    var beob = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        if (!e.isIntersecting) return;
+
+        requestAnimationFrame(function () { requestAnimationFrame(function () { e.target.classList.add('an'); }); });
+        beob.unobserve(e.target);
+      });
+    }, { threshold: 0.6 });
+    [].forEach.call(document.querySelectorAll('.zeichnung'), function (z, i) {
+
+      if (z.closest('.kachel')) z.style.transitionDelay = '0s', z.parentNode.style.setProperty('--versatz', (i * .12) + 's');
+      beob.observe(z);
+    });
+  }
+
+  function nochmal(z) {
+    if (!document.documentElement.classList.contains('bewegt') || z.laeuft) return;
+    z.laeuft = true;
+    z.parentNode.style.setProperty('--versatz', '0s');
+    z.classList.add('ohne'); z.classList.remove('an'); z.getBoundingClientRect(); z.classList.remove('ohne');
+    requestAnimationFrame(function () { requestAnimationFrame(function () { z.classList.add('an'); }); });
+    setTimeout(function () { z.laeuft = false; }, 1500);
+  }
+  [].forEach.call(document.querySelectorAll('.kachel'), function (k) { k.addEventListener('mouseenter', function () { nochmal(k.querySelector('.zeichnung')); }); });
+  [].forEach.call(document.querySelectorAll('.wirkungsfeld .zeichnung'), function (z) { z.addEventListener('mouseenter', function () { nochmal(z); }); });
+  if (location.hash) {
+    var ziel = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (ziel) requestAnimationFrame(function () { ziel.scrollIntoView({ behavior: 'instant', block: 'start' }); });
+  }
+})();
+</script>
+</body>
+</html>

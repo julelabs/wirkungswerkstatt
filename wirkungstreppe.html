@@ -23,6 +23,24 @@
   .stufe { position: absolute; padding: 0 8px 10px 12px; }
   .stufe .nr { display: block; font-family: var(--display); font-weight: 300; font-size: 24px; line-height: 1; color: var(--blau); margin-bottom: 6px; }
   .stufe .frage { display: block; font-size: 15px; line-height: 1.35; color: var(--fg-2); }
+
+  .treppe-bild .gestrichelt { stroke-dasharray: 3 7; }
+  .stufe.oben .frage { color: var(--blau); font-family: var(--display); font-weight: 600; }
+  .oben-link { display: block; color: inherit; text-decoration: none; border-radius: 6px; }
+  .oben-link .frage { text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .25s var(--ease); }
+  .oben-link .kreis { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-top: 6px; border-radius: 50%; border: 1.5px solid var(--blau-20); color: var(--blau); transition: background-color .25s var(--ease), border-color .25s var(--ease); }
+  .oben-link .kreis svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .oben-link:hover .frage, .oben-link:focus-visible .frage { text-decoration-color: currentColor; }
+  .oben-link:hover .kreis, .oben-link:focus-visible .kreis, .treppe-bild:has(.fahne-link:hover) .oben-link .kreis { background: var(--blau-10); border-color: var(--blau-40); }
+  .oben-link:focus-visible, .fahne-link:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; }
+
+  .fahne-link { position: absolute; display: block; border-radius: 6px; }
+  .treppe-bild .fahne { transform-box: fill-box; transform-origin: left center; transition: transform .45s var(--ease); }
+  .treppe-bild:has(.oben-link:hover, .fahne-link:hover, .oben-link:focus-visible, .fahne-link:focus-visible) .fahne { transform: skewY(-12deg) scaleX(1.12); }
+  @media (prefers-reduced-motion: reduce) { .treppe-bild .fahne { transition: none; } }
+
+  .ebene .leise-link { color: inherit; text-decoration: underline; text-decoration-color: var(--blau-20); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: text-decoration-color .25s var(--ease); }
+  .ebene .leise-link:hover, .ebene .leise-link:focus-visible { text-decoration-color: var(--blau); }
   .ebenen-zeile { display: grid; margin-top: 18px; }
 
   .ebene { position: relative; padding: 14px 12px 0; }
@@ -223,22 +241,30 @@
   var STUFEN = ['Was stecken wir hinein?', 'Was machen wir?', 'Hört unsere Zielgruppe davon?', 'Macht die Zielgruppe mit?', 'Weiß die Zielgruppe, wie es geht?',
                 'Macht die Zielgruppe es anders?', 'Hat die Zielgruppe etwas davon?', 'Wozu trägt das bei?'];
 
-  var EBENEN = [['Input', 'Was wir hinein&shy;stecken.', 0, 0], ['Output', 'Was wir liefern.', 1, 3], ['Outcome', 'Was sich bei der Zielgruppe verändert.', 4, 6], ['Impact', 'Wozu das darüber hinaus beiträgt.', 7, 7]];
+  var EBENEN = [['Input', 'Was wir hinein&shy;stecken.', 0, 0], ['Output', 'Was wir liefern.', 1, 3], ['Outcome', 'Was sich bei der Zielgruppe verändert.', 4, 6], ['Impact', 'Die Wirkungsfelder des <a class="leise-link" href="wirkungsfelder.html">Hauses</a>.', 7, 7]];
 
   var g = { fuss: 150, hoch: 360, boden: 350, erste: 30, stieg: 30 };
   var B = 90, x = function (i) { return g.fuss + i * B; }, y = function (i) { return g.boden - g.erste - i * g.stieg; };
   var d = 'M10 ' + (g.boden - 4) + 'l' + Math.round((g.fuss - 10) * 0.55) + ' 5L' + g.fuss + ' ' + g.boden;
-  for (var i = 0; i <= 7; i++) d += 'V' + y(i) + 'H' + (x(i) + B);
-  d += 'V' + g.boden + 'l' + (990 - (x(7) + B)) + ' 5';
+  for (var i = 0; i <= 6; i++) d += 'V' + y(i) + 'H' + (x(i) + B);
+  var oben = 'M' + x(7) + ' ' + y(6) + 'V' + y(7) + 'H' + (x(7) + B);
+  var rest = 'M' + (x(7) + B) + ' ' + y(7) + 'V' + g.boden + 'l' + (990 - (x(7) + B)) + ' 5';
   var fx = x(7) + B, fy = y(7);
   var h = '<div class="treppe-bild" style="aspect-ratio: 1000 / ' + g.hoch + '">' +
     '<svg class="strich" viewBox="0 0 1000 ' + g.hoch + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/>' +
-    '<path d="M' + fx + ' ' + fy + 'V' + (fy - 64) + '"/><path class="akzent" d="M' + fx + ' ' + (fy - 62) + 'l34 12-34 12z"/></svg>' +
+    '<path class="gestrichelt" d="' + oben + '"/><path d="' + rest + '"/>' +
+    '<path d="M' + fx + ' ' + fy + 'V' + (fy - 64) + '"/><path class="akzent fahne" d="M' + fx + ' ' + (fy - 62) + 'l34 12-34 12z"/></svg>' +
+    '<a class="fahne-link" href="wirkungsfelder.html" aria-label="Zu den Wirkungsfeldern des Hauses" style="left:' + (fx - 8) / 10 + '%;width:' + 5 + '%;top:' + ((fy - 70) / g.hoch * 100) + '%;height:' + (34 / g.hoch * 100) + '%"></a>' +
     '<ol class="stufen" aria-label="Die acht Stufen">';
   STUFEN.forEach(function (f, i) {
-    h += '<li class="stufe" style="left:' + (x(i) / 10) + '%;width:' + (B / 10) + '%;bottom:' + ((g.hoch - y(i)) / g.hoch * 100) + '%"><span class="nr">' + i + '</span><span class="frage">' + f + '</span></li>';
+    var oberste = i === 7;
+    h += '<li class="stufe' + (oberste ? ' oben' : '') + '" style="left:' + (x(i) / 10) + '%;width:' + (B / 10) + '%;bottom:' + ((g.hoch - y(i)) / g.hoch * 100) + '%">' +
+      (oberste ? '<a class="oben-link" href="wirkungsfelder.html"><span class="frage">' + f + '</span><span class="sr"> Zu den Wirkungsfeldern des Hauses</span>' +
+        '<span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>'
+        : '<span class="nr">' + i + '</span><span class="frage">' + f + '</span>') + '</li>';
   });
-  h += '</ol></div>';
+  h += '</ol>';
+  h += '</div>';
 
   var spalten = 'minmax(0, ' + g.fuss + 'fr) repeat(8, minmax(0, ' + B + 'fr)) minmax(0, ' + (1000 - g.fuss - 8 * B) + 'fr)';
   h += '<div class="ebenen-zeile" style="grid-template-columns:' + spalten + '">' + EBENEN.map(function (e) {
