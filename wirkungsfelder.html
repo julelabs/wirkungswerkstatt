@@ -33,6 +33,9 @@
   .kachel.ohne-link:target { border-color: var(--blau); }
   .kachel.ohne-link { scroll-margin-top: 24px; }
 
+  body.nur-kacheln .weiter-zone { max-width: none; padding-top: 28px; }
+  body.nur-kacheln .start-link { margin-top: 0; }
+
   .zeichnung.ohne * { transition: none !important; }
   .zeichnung { display: block; overflow: visible; --hinter: var(--grund); }
   .kachel .zeichnung { width: 60px; height: 60px; margin-bottom: 22px; --hinter: var(--weiss); }
@@ -60,7 +63,7 @@
 <div class="blatt">
 
   <header class="top">
-    <a class="weg" href="wirkungstreppe.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Wirkungstreppe</span></a>
+    <a class="weg" href="./"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Startseite</span></a>
     <p class="kontakt"><a class="weg" href="wer-macht-was.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10h-8l-4.5 3.5v-3.5H5z"/></svg></span><span class="text">Wer macht was?</span></a></p>
   </header>
 
@@ -123,6 +126,7 @@
   document.getElementById('kopfsatz').textContent = W.leitsatz + ': Dafür arbeitet das Haus in vier Wirkungsfeldern, die aufeinander aufbauen.';
 
   var oeffentlich = !W.felder.every(function (f) { return f.text && f.text.length; });
+  if (oeffentlich) document.body.classList.add('nur-kacheln');
   document.getElementById('kacheln').innerHTML = W.felder.map(function (f) {
     var innen = zeichnung(f) + '<p class="wirkfeld">Wirkfeld ' + f.buchstabe + '</p>' +
       '<h2>' + esc(f.name) + '</h2><p>' + esc(f.versprechen) + '.</p>';
