@@ -8,8 +8,15 @@
 <link rel="stylesheet" href="gemeinsam.css">
 <link rel="stylesheet" href="unterseiten.css">
 
+<style>
+
+  #beispiel .ausschnitt { margin-top: clamp(40px, 4.4vw, 56px); }
+  #beispiel .ausschnitt .absatz b { font-family: var(--display); font-weight: 700; color: var(--blau); }
+  #beispiel .ausschnitt .absatz:first-of-type { margin-top: 12px; }
+  #beispiel .kette-bricht { margin-top: 24px; }
+</style>
 </head>
-<body class="ueberblick">
+<body class="ueberblick lesespalte">
 <div class="blatt">
 
   <header class="top">
@@ -66,42 +73,51 @@
 
     <section id="beispiel">
       <svg class="abschnitt-zeichen strich" viewBox="0 0 64 64" aria-hidden="true"><circle cx="12" cy="48" r="6"/><path d="M16.7 44.3l10.6-8.6"/><circle cx="32" cy="32" r="6"/><path d="M36.7 28.3l10.6-8.6"/><circle class="akzent" cx="52" cy="16" r="6"/></svg>
-      <h2>Am Beispiel: ein Online-Antrag</h2>
-      <p class="absatz">Ein Förderprogramm des Bundes bekommt einen Online-Antrag. Er richtet sich an kleine Unternehmen, die zum ersten Mal Fördergeld beantragen. Für jede Ebene gibt es einen Indikator.</p>
-      <ol class="kette" role="list">
-        <li>
-          <h3 class="themenwort">Output</h3>
-          <p class="deutsch">Was wir liefern.</p>
-          <p class="frage">Wie viele Unternehmen registrieren sich im Portal und stellen einen Antrag?</p>
-          <div class="urteil"><span class="titel-zeile">Allein reicht das nicht.</span><p>Er zeigt, dass ihr Unternehmen erreicht. Ob sie vollständige Anträge stellen, zeigt er nicht.</p></div>
-        </li>
-        <li>
-          <h3 class="themenwort">Outcome</h3>
-          <p class="deutsch">Was sich bei der Zielgruppe verändert.</p>
-          <p class="frage">Wie viele Anträge kommen vollständig an, ohne dass die Bewilligungsstelle nachfragen muss? Heute ist es geschätzt jeder dritte.</p>
-          <div class="urteil"><span class="titel-zeile">So hilft er beim Steuern.</span><p>Ist es nach einem halben Jahr nicht mindestens jeder zweite, schaut ihr, wo die Unternehmen hängen bleiben, und ändert den Antrag.</p></div>
-        </li>
-        <li>
-          <h3 class="themenwort">Impact</h3>
-          <p class="deutsch">Wozu das darüber hinaus beiträgt.</p>
-          <p class="frage">Kommt das Fördergeld schneller bei den Unternehmen an?</p>
-          <div class="urteil"><span class="titel-zeile">Hier begründet ihr euren Beitrag.</span><p>Hier messt ihr nicht mehr allein, denn vieles andere wirkt mit. Ihr beschreibt, warum euer Antrag dazu beiträgt, und schaut, ob die Richtung stimmt.</p></div>
-        </li>
-      </ol>
-      <p class="aussage danach">Ein einzelner Indikator belegt fast nie Wirkung. Erst zusammen ergeben sie ein Bild.</p>
-      <p class="absatz">Bricht die Kette irgendwo ab, wisst ihr, wo es hakt. Viele Registrierungen, aber kaum vollständige Anträge heißt: Der Antrag überfordert die Unternehmen.</p>
+      <h2>Ein Vorhaben, drei Indikatoren</h2>
+
+      <p class="absatz">Ein Förderprogramm des Bundes führt einen Online-Antrag für kleine Unternehmen ein.</p>
+      <p class="absatz">An diesem Beispiel seht ihr, was Output-, Outcome- und Impact-Indikatoren jeweils zeigen, und warum keiner von ihnen allein die ganze Wirkungskette erklärt.</p>
+      <div class="buehne">
+    <ol class="kette" role="list" style="--zeilen: 3">
+          <li>
+            <h3 class="themenwort">Output</h3>
+            <p class="deutsch">Was wir liefern.</p>
+            <p class="frage">Wie viele Unternehmen registrieren sich im Portal und stellen einen Antrag?</p>
+          </li>
+          <li>
+            <h3 class="themenwort">Outcome</h3>
+            <p class="deutsch">Was sich bei der Zielgruppe verändert.</p>
+            <p class="frage">Wie viele Anträge kommen vollständig an, ohne dass die Bewilligungsstelle nachfragen muss?</p>
+          </li>
+          <li>
+            <h3 class="themenwort">Impact</h3>
+            <p class="deutsch">Wozu das darüber hinaus beiträgt.</p>
+            <p class="frage">Kommt das Fördergeld schneller bei den Unternehmen an?</p>
+          </li>
+        </ol>
+      </div>
+      <div class="ausschnitt">
+        <h3 class="themenwort">Ein Indikator zeigt immer nur einen Ausschnitt</h3>
+        <p class="absatz">Ein einzelner Indikator belegt fast nie Wirkung. Erst mehrere Beobachtungen entlang der Wirkungskette ergeben ein belastbares Bild.</p>
+        <p class="absatz">Ein <b>Output-Indikator</b> zeigt euch, ob das Angebot tatsächlich genutzt wird: hier also, wie viele Unternehmen sich registrieren und einen Antrag stellen. Ob der Antrag für sie auch funktioniert, sagt das allein noch nicht.</p>
+        <p class="absatz">Ein <b>Outcome-Indikator</b> zeigt, was sich bei der Zielgruppe verändert, zum Beispiel, ob mehr Anträge vollständig eingehen. Daran könnt ihr erkennen, ob ihr auf dem richtigen Weg seid und wo ihr gegebenenfalls nachsteuern müsst.</p>
+        <p class="absatz">Beim <b>Impact</b> wird der Zusammenhang weiter: Ob Fördergeld insgesamt schneller bei Unternehmen ankommt, hängt nicht nur vom Online-Antrag ab. Hier geht es deshalb weniger um einen eindeutigen Nachweis als darum, euren Beitrag plausibel zu machen und zu beobachten, ob sich die Entwicklung in die gewünschte Richtung bewegt.</p>
+        <p class="absatz kette-bricht"><b>Bricht die Kette an einer Stelle ab, wird es interessant.</b><br>Registrieren sich viele Unternehmen, aber nur wenige reichen vollständige Anträge ein, liegt das Problem vermutlich nicht bei der Reichweite, sondern irgendwo zwischen Nutzung und erfolgreichem Antrag.</p>
+      </div>
     </section>
 
     <section id="anfangen">
       <svg class="abschnitt-zeichen strich" viewBox="0 0 64 64" aria-hidden="true"><circle class="akzent" cx="14" cy="32" r="7"/><path d="M25 32h29M46 24l8 8-8 8"/></svg>
       <h2>Ihr müsst nicht alles zählen</h2>
       <p class="absatz">Viele schrecken vor Indikatoren zurück, weil sie keine oder nur wenige Zahlen haben. Das muss euch nicht aufhalten. Fangt mit dem an, was ihr habt, und baut es mit der Zeit aus.</p>
-      <ul class="punkte vier" role="list">
-        <li><span class="titel-zeile">Schätzen ist erlaubt.</span><p>Haltet vor dem Start fest, wie es heute ist. Eine grobe Schätzung reicht, wenn sie als Schätzung dasteht.</p></li>
-        <li><span class="titel-zeile">Beobachten zählt auch.</span><p>Rückfragen, Beschwerden oder fünf Gespräche mit der Zielgruppe sind auch Indikatoren, wenn ihr vorher sagt, was ihr darin sucht.</p></li>
-        <li><span class="titel-zeile">Nehmt, was es schon gibt.</span><p>Ein ehrlicher Wert aus vorhandenen Daten ist besser als eine Erhebung, die nie stattfindet.</p></li>
-        <li><span class="titel-zeile">Zwei oder drei reichen.</span><p>Nehmt die, bei denen ihr etwas anders machen würdet, wenn sich der Wert bewegt. Bei mehr schaut niemand mehr hin.</p></li>
-      </ul>
+      <div class="buehne">
+        <ul class="punkte vier" role="list">
+          <li><span class="titel-zeile">Schätzen ist erlaubt.</span><p>Haltet vor dem Start fest, wie es heute ist. Eine grobe Schätzung reicht, wenn sie als Schätzung dasteht.</p></li>
+          <li><span class="titel-zeile">Beobachten zählt auch.</span><p>Rückfragen, Beschwerden oder fünf Gespräche mit der Zielgruppe sind auch Indikatoren, wenn ihr vorher sagt, was ihr darin sucht.</p></li>
+          <li><span class="titel-zeile">Nehmt, was es schon gibt.</span><p>Ein ehrlicher Wert aus vorhandenen Daten ist besser als eine Erhebung, die nie stattfindet.</p></li>
+          <li><span class="titel-zeile">Zwei oder drei reichen.</span><p>Nehmt die, bei denen ihr etwas anders machen würdet, wenn sich der Wert bewegt. Bei mehr schaut niemand mehr hin.</p></li>
+        </ul>
+      </div>
     </section>
 
   </main>
