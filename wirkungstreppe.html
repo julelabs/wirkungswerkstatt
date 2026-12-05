@@ -322,5 +322,7 @@
   schalterStand();
 })();
 </script>
+<!-- Aufrufzählung ohne Cookies, siehe Datenschutz -->
+<script>(function(){if(location.protocol!=='https:'||!navigator.sendBeacon)return;var h=location.hostname,r='';try{r=new URL(document.referrer).hostname}catch(e){}var aussen=r!==h;navigator.sendBeacon('https://aufrufe.julia-a61.workers.dev/hit',JSON.stringify({s:'wirkungswerkstatt',p:location.pathname,r:aussen?r:'',e:aussen?1:0,w:innerWidth}))})();</script>
 </body>
 </html>
