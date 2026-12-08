@@ -73,6 +73,10 @@
   .zahlen input:checked { border-color: var(--blau); background: var(--blau); box-shadow: inset 0 0 0 3px var(--weiss); }
   .zahlen input:checked + span { color: var(--fg); }
   .zahlen input:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; }
+
+  .von-uns { margin-top: 2px; font-size: 15px; line-height: 1.4; color: var(--fg-muted); }
+  .liste.knapp .von-uns { display: none; }
+  .hinweis-oben { margin-top: 10px; font-size: 15px; color: var(--fg-muted); max-width: 40em; }
   .beruhigung { margin-top: 2px; font-size: 15px; color: var(--fg-muted); animation: einblenden .3s var(--ease) both; }
 
   .stand { display: inline-block; margin-top: 2px; font-family: var(--body); font-weight: 400; font-size: 15px; color: var(--fg-muted); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color .3s var(--ease), text-decoration-color .3s var(--ease), opacity .3s var(--ease); }
@@ -153,11 +157,19 @@
 
   .danach { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 96px; align-items: center; margin-top: clamp(24px, 6vh, 72px); }
   .danach .lead { max-width: 28em; }
+  .danach .ph { font-style: italic; color: var(--fg-muted); }
   .danach-ring { --ring: 320px; }
   .danach-ring .ring { width: var(--ring); }
   .nebenwege { display: flex; flex-wrap: wrap; gap: 10px 30px; margin-top: 22px; }
   .intern-wege { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 30px; margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; color: var(--fg-muted); }
   .intern-wege p { flex-basis: 100%; }
+
+  .hinweis-oeffentlich { max-width: 780px; margin: 0 0 18px; padding: 11px 18px; font-size: 15px; line-height: 1.5; color: var(--fg-2); background: var(--blau-10); border: 1px solid var(--line); border-radius: 14px; text-wrap: pretty; }
+  .hinweis-oeffentlich strong { font-family: var(--display); font-weight: 700; color: var(--blau); }
+  .name-klein + .hinweis-oeffentlich { margin-top: 4px; }
+  .haupt.laden:hover svg { transform: translateY(3px); }
+  .fuss-ueber .bleibt { margin-top: 4px; }
+  .druckblatt { display: none; }
 
   @media (max-height: 820px) and (min-width: 901px) {
     :root { --rb: 290px; --rm: 120px; }
@@ -192,12 +204,30 @@
     .ring *, .ring::before, .zahlen, .beruhigung, .marke svg, .zone::before { animation: none !important; transition: none !important; }
     .flieger { display: none; }
   }
+
+  @page vorarbeit { size: A4 portrait; margin: 20mm 22mm 18mm; }
+  @media print {
+    body.oeffentlich { background: #fff; padding: 0; font-size: 11pt; }
+    body.oeffentlich > :not(.druckblatt) { display: none !important; }
+    body.oeffentlich .druckblatt { display: block; page: vorarbeit; color: var(--fg); }
+    .druckblatt .d-kopf { padding-bottom: 8pt; border-bottom: 0.75pt solid var(--blau-20); margin-bottom: 14pt; }
+    .druckblatt h1 { font-size: 18pt; line-height: 1.25; letter-spacing: 0; text-wrap: balance; }
+    .druckblatt .d-datum { margin-top: 3pt; font-size: 9.5pt; color: var(--fg-muted); }
+    .druckblatt .d-zg { font-size: 11pt; line-height: 1.45; margin-bottom: 4pt; }
+    .druckblatt .d-zg span { font-family: var(--display); font-weight: 600; color: var(--fg-2); }
+    .druckblatt section { break-inside: avoid; margin-top: 14pt; }
+    .druckblatt h2 { font-family: var(--display); font-weight: 700; font-size: 11.5pt; line-height: 1.35; color: var(--blau); margin: 0 0 4pt; }
+    .druckblatt ul { margin: 0; padding: 0 0 0 14pt; }
+    .druckblatt li { font-size: 11pt; line-height: 1.45; margin: 0 0 2pt; }
+    .druckblatt li .d-zahlen { color: var(--fg-muted); }
+    .druckblatt .d-leer { font-size: 11pt; font-style: italic; color: var(--fg-muted); }
+  }
 </style>
 </head>
 <body>
 <div class="blatt">
   <header class="top">
-    <a class="weg" href="wirkungstreppe.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Wirkungstreppe</span></a>
+    <a class="weg" href="./"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Startseite</span></a>
     <p class="kontakt"><a class="weg" href="wer-macht-was.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10h-8l-4.5 3.5v-3.5H5z"/></svg></span><span class="text">Wer macht was?</span></a></p>
   </header>
   <main id="buehne"></main>
@@ -207,6 +237,10 @@
 <script>
 (function () {
   'use strict';
+
+  var OEFFENTLICH = true;
+  var oeffentlich = OEFFENTLICH || (location.protocol === 'file:' && /(^\?|&)oeffentlich(=|&|$)/.test(location.search));
+  if (oeffentlich) document.body.classList.add('oeffentlich');
 
   var KEYS = ['einsatz', 'tun', 'anders', 'merken'];
 
@@ -233,7 +267,8 @@
             zahlenOffen: -1, beruhigt: -1, hervor: null, unterwegs: new Set() };
 
   var MERKER = 'wirkungstreppe-vorarbeit';
-  function nurEintraege(a) { return (a || []).filter(function (e) { return e && e.text; }).map(function (e) { var o = { text: String(e.text) }; if (e.zahlen !== undefined) o.zahlen = e.zahlen; return o; }); }
+
+  function nurEintraege(a) { return (a || []).filter(function (e) { return e && e.text; }).map(function (e) { var o = { text: String(e.text) }; if (e.zahlen !== undefined) o.zahlen = e.zahlen; if (e.herkunft === 'stab') { o.herkunft = 'stab'; o.beleg = String(e.beleg || ''); } return o; }); }
 
   function neueKennung() {
     var z = 'abcdefghijklmnopqrstuvwxyz0123456789', k = 'wt-';
@@ -246,6 +281,72 @@
       if (/^wt-[a-z0-9]{6}$/.test(gemerkt.kennung || '')) S.kennung = gemerkt.kennung; }
   } catch (e) {}
   if (!S.kennung) S.kennung = neueKennung();
+
+  var VORLAGE = /^#v=/.test(location.hash) ? location.hash.slice(3) : '';
+
+  function vorlageLesen(eingabe) {
+    var kaputt = { fehler: 'Der Link ließ sich nicht lesen.' }, listen = ['einsatz', 'tun', 'anders', 'merken'];
+    function objekt(o) { return !!o && typeof o === 'object' && !Array.isArray(o); }
+    function wort(x) { return x === undefined || x === null ? '' : String(x); }
+    function eintraege(l, mitZahlen) {
+      var aus = [];
+      (Array.isArray(l) ? l : []).forEach(function (e) {
+        if (!objekt(e)) return;
+        var t = wort(e.text).trim();
+        if (!t) return;
+        var o = { text: t };
+        if (mitZahlen) o.zahlen = ['ja', 'teilweise', 'nein', ''].indexOf(wort(e.zahlen)) >= 0 ? wort(e.zahlen) : '';
+        if (e.herkunft === 'stab') { o.herkunft = 'stab'; o.beleg = wort(e.beleg).trim(); }
+        aus.push(o);
+      });
+      return aus;
+    }
+    function bytesAus(t) {
+      var s = atob(t.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((t.length + 3) % 4)), b = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
+      return b;
+    }
+    function entpacken(bytes) {
+      var strom = new DecompressionStream('deflate-raw'), w = strom.writable.getWriter(), r = strom.readable.getReader(), teile = [], n = 0;
+      w.write(bytes).then(null, function () {}); w.close().then(null, function () {});
+      function weiter() {
+        return r.read().then(function (x) {
+          if (x.done) { var aus = new Uint8Array(n), p = 0; teile.forEach(function (t) { aus.set(t, p); p += t.length; }); return aus; }
+          teile.push(x.value); n += x.value.length;
+          return weiter();
+        });
+      }
+      return weiter();
+    }
+    return new Promise(function (ok) {
+      var s = wort(eingabe).trim().replace(/^[^#]*#/, '').replace(/^v=/, ''), art = s.charAt(0), rest = s.slice(1);
+      if (!rest || (art !== 'z' && art !== 'j') || !/^[A-Za-z0-9_-]+$/.test(rest)) { ok(null); return; }
+      var bytes = bytesAus(rest);
+      if (art === 'j') { ok(bytes); return; }
+      if (typeof DecompressionStream === 'undefined') { ok(null); return; }
+      ok(entpacken(bytes));
+    }).then(function (b) {
+      if (!b) return kaputt;
+      var o = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(b));
+      if (!objekt(o) || o.format !== 'wirkungstreppe-vorlage' || typeof o.schema !== 'number' || o.schema > 1) return kaputt;
+      var v = { kennung: /^wt-[a-z0-9]{6}$/.test(wort(o.kennung)) ? o.kennung : '', name: wort(o.name).trim(), zielgruppe: wort(o.zielgruppe).trim() };
+      listen.forEach(function (k) { v[k] = eintraege(o[k], k === 'merken'); });
+      return { vorlage: v };
+    }).then(null, function () { return kaputt; });
+  }
+
+  function vorlageUebernehmen(r) {
+    try { history.replaceState(history.state, '', location.href.split('#')[0]); } catch (e) {}
+    if (!r || r.fehler) { S.linkKaputt = true; return; }
+    var v = r.vorlage;
+    if (gemerkt && v.kennung && gemerkt.kennung === v.kennung) return;
+    S.name = v.name; S.zielgruppe = v.zielgruppe;
+    ['einsatz', 'tun', 'anders', 'merken'].forEach(function (k) { S[k] = nurEintraege(v[k]); });
+    S.kennung = v.kennung || neueKennung();
+    eingabenMerken();
+  }
+  function vonUns() { return ['einsatz', 'tun', 'anders', 'merken'].some(function (k) { return S[k].some(function (e) { return e.herkunft === 'stab'; }); }); }
+
   function eingabenMerken() {
     try { sessionStorage.setItem(MERKER, JSON.stringify({ name: S.name, zielgruppe: S.zielgruppe, einsatz: nurEintraege(S.einsatz), tun: nurEintraege(S.tun), anders: nurEintraege(S.anders), merken: nurEintraege(S.merken), kennung: S.kennung })); } catch (e) {}
   }
@@ -260,7 +361,8 @@
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   var PFEIL = '<svg class="strich" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>';
 
-  var ZEICHEN = { links: '<path d="M19 12H5M11 6l-6 6 6 6"/>', datei: '<path d="M12 4v10.5M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/>', stift: '<path d="M15 5l4 4-10 10H5v-4z"/><path d="M13 7l4 4"/>' };
+  var ZEICHEN = { links: '<path d="M19 12H5M11 6l-6 6 6 6"/>', datei: '<path d="M12 4v10.5M7.5 10l4.5 4.5 4.5-4.5M5 19.5h14"/>', stift: '<path d="M15 5l4 4-10 10H5v-4z"/><path d="M13 7l4 4"/>',
+    drucker: '<path d="M7 9V4h10v5M7 17H5v-7h14v7h-2M7 14h10v6H7z"/>' };
   function wegKnopf(text, z, attr) { return '<button type="button" class="weg" ' + attr + '><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true">' + ZEICHEN[z] + '</svg></span><span class="text">' + text + '</span></button>'; }
   var KREUZ = '<svg class="strich" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>';
   function ansicht() { return S.abgegeben ? 'danach' : S.schritt === 5 ? 'ueber' : 'schritt'; }
@@ -299,6 +401,7 @@
 
     return '<div class="eintrag zeile zone' + (frisch ? ' frisch' : '') + '" data-i="' + i + '">' + (ort === 'ueber' ? '' : marke(art(b))) +
       feld(key + '-' + i, e.text, '', WORTE[b] + ', Eintrag ' + (i + 1)) +
+      (e.herkunft === 'stab' ? '<p class="von-uns">von uns eingetragen' + (e.beleg ? ' · ' + esc(e.beleg) : '') + '</p>' : '') +
       (ort === 'schritt' ? '<button type="button" class="entf" data-weg="' + i + '" aria-label="' + esc('„' + e.text + '“ entfernen') + '">' + KREUZ + '</button>' : '') +
       (key === 'merken' ? '<div class="zahlen-ort">' + zahlenHTML(i, e) + '</div>' : '') + '</div>';
   }
@@ -658,9 +761,16 @@
   }
   function aktionen(haupt, neben) { return '<div class="aktionen">' + haupt + (neben || '') + '</div>'; }
 
+  function hinweis() {
+    return oeffentlich ? '<p class="hinweis-oeffentlich" role="note"><strong>Öffentliche Vorschau.</strong> Was ihr hier eintragt, bleibt nur in diesem Browser. Es wird nichts verschickt und nirgends gespeichert. Tragt bitte keine internen oder vertraulichen Daten ein.</p>' : '';
+  }
+
   function inhaltVorhaben() {
-    return kopf(1) + '<h1 tabindex="-1">' + titel(1) + '</h1>' +
-      '<p class="lead">Daraus bereitet die ' + WW + ' euren Workshop vor. Dort entsteht euer Ziel für ein Jahr.</p>' +
+    return kopf(1) + hinweis() + '<h1 tabindex="-1">' + titel(1) + '</h1>' +
+      (oeffentlich ? '<p class="lead">Mit dieser Vorarbeit beginnt ein Workshop. Dort prüft ihr eure Antworten an der Wand, ergänzt, was fehlt, und findet erste Indikatoren.</p>'
+        : '<p class="lead">Daraus bereiten wir euren Workshop vor. Dort prüft ihr unseren Vorschlag an der Wand, ergänzt, was fehlt, und findet erste Indikatoren.</p>') +
+      (S.linkKaputt ? '<p class="hinweis-oben">Der Link ließ sich nicht lesen. Ihr könnt trotzdem anfangen.</p>'
+        : vonUns() ? '<p class="hinweis-oben">Einiges haben wir schon eingetragen. Prüft es und ergänzt, was fehlt.</p>' : '') +
       '<div class="karte">' +
         '<div class="angabe zeile zone"><p class="feldkopf"><label for="f-name">Wie heißt das Vorhaben?</label></p>' + feld('f-name', S.name, 'zum Beispiel: Online-Antrag für ein Förderprogramm des Bundes') + '</div>' +
         '<div class="angabe zeile zone"><p class="feldkopf"><label for="f-zielgruppe">Für wen macht ihr das?</label> <span id="h-zg">Das ist eure Zielgruppe. Je enger, desto besser.</span></p>' +
@@ -672,7 +782,7 @@
   }
   function inhaltListe(s) {
     var key = KEYS[s - 1], L = LISTEN[key];
-    return kopf(s) + '<h1 tabindex="-1">' + titel(s) + '</h1>' +
+    return kopf(s) + hinweis() + '<h1 tabindex="-1">' + titel(s) + '</h1>' +
       '<p class="lead">' + L.lead + '</p>' +
       '<div class="karte">' + liste(key, 'schritt') + '</div>' +
       aktionen('<button type="button" class="haupt" data-geh="' + (s + 1) + '">' + (s === 4 ? 'Alles ansehen' : 'Weiter') + ' ' + PFEIL + '</button>',
@@ -680,9 +790,10 @@
   }
 
   function kopfUebersicht() {
-    return '<div class="name-klein zone">' + feld('f-name', S.name, 'Name des Vorhabens', 'Name des Vorhabens') + '</div>' +
+    return '<div class="name-klein zone">' + feld('f-name', S.name, 'Name des Vorhabens', 'Name des Vorhabens') + '</div>' + hinweis() +
       '<h1 tabindex="-1">Passt das so?</h1>' +
-      '<p class="lead">Hier könnt ihr noch alles ändern. Danach geht es an die ' + WW + '.</p>';
+      (oeffentlich ? '<p class="lead">Hier könnt ihr noch alles ändern. Dann speichert ihr eure Antworten als Textdatei oder druckt sie.</p>'
+        : '<p class="lead">Hier könnt ihr noch alles ändern. Danach geht es an den Stab.</p>');
   }
 
   function bogenzeichen(i) {
@@ -696,18 +807,53 @@
   }
 
   function fussUebersicht() {
+
+    if (oeffentlich) {
+      return '<p class="noch-leer" id="noch-leer" role="status"></p>' +
+        '<button type="button" class="haupt laden" id="textdatei">Als Textdatei speichern <svg class="strich" viewBox="0 0 24 24" aria-hidden="true">' + ZEICHEN.datei + '</svg></button>' +
+        wegKnopf('Drucken oder als PDF', 'drucker', 'id="drucken"') +
+        '<p class="noch-leer bleibt">Nichts wird verschickt. Eure Antworten bleiben in diesem Browserfenster, bis ihr es schließt.</p>' +
+        wegKnopf('Zurück', 'links', 'data-geh="4"');
+    }
+    if (SENDEN && !S.sendFehler) {
+      return '<p class="noch-leer" id="noch-leer" role="status"></p>' +
+        '<button type="button" class="haupt" id="senden"' + (S.sendet ? ' disabled' : '') + '>Abschicken ' + PFEIL + '</button>' +
+        wegKnopf('Stattdessen als Datei speichern', 'datei', 'id="abschicken"') +
+        wegKnopf('Zurück', 'links', 'data-geh="4"');
+    }
     return '<p class="noch-leer" id="noch-leer" role="status"></p>' +
-      '<button type="button" class="haupt" id="abschicken">An die ' + WW + ' schicken ' + PFEIL + '</button>' +
+      (S.sendFehler ? '<p class="noch-leer" role="alert">Das Abschicken hat nicht geklappt. Speichert eure Antworten als Datei und schickt sie per Mail.</p>' : '') +
+      '<button type="button" class="haupt" id="abschicken">Datei speichern ' + PFEIL + '</button>' +
       wegKnopf('Zurück', 'links', 'data-geh="4"');
   }
+  function fussNeu() { var f = $('fuss'); if (f && ansicht() === 'ueber') { f.innerHTML = fussUebersicht(); nochLeer(); } }
 
+  var POSTFACH = '';
   function inhaltDanach() {
-    return (S.name.trim() ? '<p class="name-klein">' + esc(S.name.trim()) + '</p>' : '') +
-      '<h1 tabindex="-1">Ist angekommen. Danke!</h1>' +
-      '<p class="lead">Die ' + WW + ' sichtet eure Antworten und meldet sich für einen Termin. Bis zum Workshop müsst ihr nichts weiter tun.</p>' +
-      aktionen('<a class="haupt" href="./">Zur Startseite ' + PFEIL + '</a>') +
-      '<div class="nebenwege">' + wegKnopf('Als Datei speichern', 'datei', 'id="datei"') + wegKnopf('Noch etwas ändern', 'stift', 'id="nochmal"') + '</div>' +
+    var name = S.name.trim();
+
+    if (S.gesendet) {
+      return (name ? '<p class="name-klein">' + esc(name) + '</p>' : '') +
+        '<h1 tabindex="-1">Abgeschickt</h1>' +
+        '<p class="lead">Ist beim Stab angekommen. Der Stab meldet sich bei euch für den Workshop.</p>' +
+        '<div class="nebenwege">' + wegKnopf('Auch als Datei speichern', 'datei', 'id="datei"') + wegKnopf('Noch etwas ändern', 'stift', 'id="nochmal"') + '</div>' +
+        (INTERN ? '<div class="intern-wege">' + INTERN.innerHTML + '</div>' : '');
+    }
+    var mail = 'mailto:' + POSTFACH + '?subject=' + encodeURIComponent('Vorarbeit' + (name ? ' ' + name : ''));
+    var postfach = POSTFACH ? esc(POSTFACH) : '<em class="ph">Adresse des Postfachs</em>';
+    return (name ? '<p class="name-klein">' + esc(name) + '</p>' : '') +
+      '<h1 tabindex="-1">Jetzt per Mail schicken</h1>' +
+      '<p class="lead">Eure Antworten sind gespeichert, in der Datei „' + esc(dateiname()) + '“, meist im Ordner Downloads. Hängt sie an eine Mail an ' + postfach + '. Dann meldet sich der Stab für einen Termin.</p>' +
+      aktionen('<a class="haupt" href="' + esc(mail) + '">Mail schreiben ' + PFEIL + '</a>') +
+      '<div class="nebenwege">' + wegKnopf('Datei noch einmal speichern', 'datei', 'id="datei"') + wegKnopf('Noch etwas ändern', 'stift', 'id="nochmal"') + '</div>' +
       (INTERN ? '<div class="intern-wege">' + INTERN.innerHTML + '</div>' : '');
+  }
+
+  var KONTAKT = document.querySelector('header.top .kontakt'), KONTAKT_HTML = KONTAKT ? KONTAKT.innerHTML : '';
+  function kontaktZeigen(danach) {
+    if (!KONTAKT) return;
+    var soll = danach && !POSTFACH ? 'Kursives ist Platzhalter' : KONTAKT_HTML;
+    if (KONTAKT.innerHTML !== soll) KONTAKT.innerHTML = soll;
   }
 
   function geruestArt() { return ansicht(); }
@@ -725,6 +871,7 @@
     var art = geruestArt(), v = ansicht();
     if (art !== jetzt) { alleLanden(); main.innerHTML = geruest(art); jetzt = art; fig = new Figur($('ring')); }
     var inh = $('inhalt');
+    kontaktZeigen(v === 'danach' && !S.gesendet);
     if (v === 'danach') inh.innerHTML = inhaltDanach();
     else if (v === 'ueber') {
       inh.innerHTML = kopfUebersicht();
@@ -749,7 +896,7 @@
     var leer = [];
     if (!S.zielgruppe.trim()) leer.push('für wen');
     KEYS.forEach(function (k, i) { if (!gefuellt(k).length) leer.push(WORTE[i]); });
-    el.textContent = leer.length ? 'Noch leer: ' + leer.join(', ') + '. Ihr könnt trotzdem schicken.' : '';
+    el.textContent = leer.length ? 'Noch leer: ' + leer.join(', ') + (oeffentlich ? '. Ihr könnt trotzdem speichern.' : '. Ihr könnt trotzdem schicken.') : '';
     el.hidden = !leer.length;
   }
 
@@ -838,7 +985,7 @@
     }
   });
 
-  main.addEventListener('mousedown', function (ev) { if (ev.target.closest('button[data-geh], #abschicken')) ev.preventDefault(); });
+  main.addEventListener('mousedown', function (ev) { if (ev.target.closest('button[data-geh], #abschicken, #senden, #textdatei, #drucken')) ev.preventDefault(); });
 
   main.addEventListener('focusout', function (ev) {
     var t = ev.target;
@@ -907,8 +1054,11 @@
       return;
     }
     if (b.hasAttribute('data-geh')) { geh(+b.getAttribute('data-geh')); return; }
-    if (b.id === 'abschicken') { aufraeumen(); S.abgegeben = true; render(); window.scrollTo(0, 0); return; }
-    if (b.id === 'nochmal') { S.abgegeben = false; S.schritt = 5; render(); return; }
+    if (b.id === 'textdatei') { alsTextdatei(); return; }
+    if (b.id === 'drucken') { drucken(); return; }
+    if (b.id === 'abschicken') { alsDatei(); S.abgegeben = true; S.gesendet = false; render(); window.scrollTo(0, 0); return; }
+    if (b.id === 'senden') { abschicken(); return; }
+    if (b.id === 'nochmal') { S.abgegeben = false; S.gesendet = false; S.sendFehler = false; S.schritt = 5; render(); return; }
     if (b.id === 'datei') alsDatei();
   });
 
@@ -923,6 +1073,7 @@
         if (!t) return;
         var o = { id: praefix + (aus.length + 1), text: t };
         if (mitZahlen) o.zahlen = String(e.zahlen || '');
+        if (e.herkunft === 'stab') { o.herkunft = 'stab'; o.beleg = String(e.beleg || ''); }
         aus.push(o);
       });
       return aus;
@@ -935,18 +1086,114 @@
     };
   }
 
+  function dateiname() { return 'Vorarbeit ' + (S.name || 'Vorhaben').replace(/[\\/:*?"<>|]/g, '') + '.json'; }
   function alsDatei() {
     aufraeumen();
     eingabenMerken();
     var stand = vorarbeitAlsStand(S, S.kennung, new Date().toISOString());
     var a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(stand, null, 2) + '\n'], { type: 'application/json;charset=utf-8' }));
-    a.download = 'Vorarbeit ' + (S.name || 'Vorhaben').replace(/[\\/:*?"<>|]/g, '') + '.json';
+    a.download = dateiname();
     document.body.appendChild(a); a.click(); a.remove();
   }
 
-  render();
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { zeichne(); zgEinpassen(); });
+  var TEXT_FRAGEN = ['Was steckt ihr hinein?', 'Was tut ihr dafür?', 'Was soll in einem Jahr anders sein', 'Woran merkt ihr, dass es klappt?'];
+  var TEXT_ZAHLEN = { ja: 'Zahlen gibt es', teilweise: 'Zahlen gibt es teilweise', nein: 'Noch keine Zahlen' };
+  var TEXT_MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  function datumText(d) { return d.getDate() + '. ' + TEXT_MONATE[d.getMonth()] + ' ' + d.getFullYear(); }
+
+  function vorarbeitFuerText(v) {
+    var zg = String(v.zielgruppe || '').trim();
+    function antworten(a, mitZahlen) {
+      var aus = [];
+      (a || []).forEach(function (e) {
+        var t = String((e && e.text) || '').trim();
+        if (!t) return;
+        aus.push({ text: t, zahlen: mitZahlen ? (TEXT_ZAHLEN[e.zahlen] || 'Zahlen dazu: offen') : '' });
+      });
+      return aus;
+    }
+    return { name: String(v.name || '').trim(), zielgruppe: zg, fragen: [
+      { frage: TEXT_FRAGEN[0], antworten: antworten(v.einsatz) },
+      { frage: TEXT_FRAGEN[1], antworten: antworten(v.tun) },
+      { frage: TEXT_FRAGEN[2] + (zg ? ' für ' + zg + '?' : '?'), antworten: antworten(v.anders) },
+      { frage: TEXT_FRAGEN[3], antworten: antworten(v.merken, true) }
+    ] };
+  }
+  function vorarbeitTextZeilen(v, datum) {
+    var t = vorarbeitFuerText(v);
+    var z = ['Vorarbeit: ' + (t.name || 'noch ohne Namen'), 'Zielgruppe: ' + (t.zielgruppe || 'noch offen')];
+    t.fragen.forEach(function (f) {
+      z.push('', f.frage);
+      if (!f.antworten.length) z.push('(noch nichts eingetragen)');
+      f.antworten.forEach(function (a) { z.push('- ' + a.text + (a.zahlen ? ' (' + a.zahlen + ')' : '')); });
+    });
+    z.push('', 'Gespeichert am ' + datum);
+    return z;
+  }
+
+  function textdateiname() { return dateiname().replace(/\.json$/, '.txt'); }
+
+  function alsTextdatei() {
+    aufraeumen();
+    eingabenMerken();
+    var text = String.fromCharCode(0xFEFF) + vorarbeitTextZeilen(S, datumText(new Date())).join('\r\n') + '\r\n';
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.download = textdateiname();
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function druckblattFuellen() {
+    var el = document.querySelector('.druckblatt');
+    if (!el) { el = document.createElement('div'); el.className = 'druckblatt'; document.body.appendChild(el); }
+    var t = vorarbeitFuerText(S);
+    el.innerHTML = '<div class="d-kopf"><h1>Vorarbeit: ' + esc(t.name || 'noch ohne Namen') + '</h1><p class="d-datum">' + datumText(new Date()) + '</p></div>' +
+      '<p class="d-zg"><span>Zielgruppe:</span> ' + esc(t.zielgruppe || 'noch offen') + '</p>' +
+      t.fragen.map(function (f) {
+        return '<section><h2>' + esc(f.frage) + '</h2>' + (f.antworten.length
+          ? '<ul>' + f.antworten.map(function (a) { return '<li>' + esc(a.text) + (a.zahlen ? ' <span class="d-zahlen">(' + esc(a.zahlen) + ')</span>' : '') + '</li>'; }).join('') + '</ul>'
+          : '<p class="d-leer">noch nichts eingetragen</p>') + '</section>';
+      }).join('');
+  }
+  function drucken() { aufraeumen(); eingabenMerken(); druckblattFuellen(); window.print(); }
+
+  if (oeffentlich) addEventListener('beforeprint', function () { aufraeumen(); druckblattFuellen(); });
+
+  var SENDEN = null;
+  function sendenPruefen() {
+
+    if (oeffentlich) return;
+    var SP = window.TreppeSP;
+    if (!SP || !SP.aktiv(location)) return;
+    SP.siteSuchen(location).then(function (r) {
+      if (!r || !r.site) return;
+      var sp = SP.verbindung(r.site);
+      return SP.listeHolen(sp, SP.LISTE_EINGANG).then(function (l) {
+        if (l && l.rechte.hinzufuegen) { SENDEN = { sp: sp, liste: l }; fussNeu(); }
+      });
+    }).then(null, function () {});
+  }
+  function abschicken() {
+    if (oeffentlich || !SENDEN || S.sendet || !window.TreppeSP) return;
+    aufraeumen();
+    eingabenMerken();
+    var stand = vorarbeitAlsStand(S, S.kennung, new Date().toISOString());
+    S.sendet = true; fussNeu();
+    window.TreppeSP.anlegen(SENDEN.sp, SENDEN.liste, window.TreppeSP.eingangFelder(stand)).then(function () {
+      S.sendet = false; S.sendFehler = false; S.abgegeben = true; S.gesendet = true; render(); window.scrollTo(0, 0);
+    }, function () {
+      S.sendet = false; S.sendFehler = true; render();
+    });
+  }
+
+  function start() {
+    sendenPruefen();
+    render();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { zeichne(); zgEinpassen(); });
+  }
+  if (VORLAGE) vorlageLesen(VORLAGE).then(vorlageUebernehmen).then(start, start);
+  else start();
 })();
 </script>
 <!-- Aufrufzählung ohne Cookies, siehe Datenschutz -->
