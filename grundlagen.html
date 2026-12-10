@@ -90,7 +90,7 @@
 
   <header class="top">
     <a class="weg" href="./"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Startseite</span></a>
-    <p class="kontakt"><a class="weg" href="wer-macht-was.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10h-8l-4.5 3.5v-3.5H5z"/></svg></span><span class="text">Wer macht was?</span></a></p>
+    <p class="kontakt">Anschauungsbeispiel, kein Angebot einer Behörde</p>
   </header>
 
   <main>
@@ -147,22 +147,6 @@
         <li><span class="titel-zeile">Entscheiden, lernen, nachsteuern</span><p>Wenn ihr wisst, was sich verändern soll, könnt ihr leichter Schwerpunkte setzen. Während der Umsetzung schaut ihr darauf, was tatsächlich passiert, und passt euer Vorgehen bei Bedarf an.</p></li>
         <li><span class="titel-zeile">Das passende Werkzeug wählen</span><p>Wirkungsorientierung ist keine einzelne Methode. Je nach Frage und Vorhaben helfen unterschiedliche Werkzeuge, etwa die Wirkungstreppe, Indikatoren, eine Theory of Change oder OKR.</p></li>
       </ul>
-      <div class="def">
-        <button type="button" class="weg klapp" id="def-weg" aria-expanded="false" aria-controls="definition"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><span class="text">Die ausführliche Definition</span></button>
-        <div class="definition" id="definition" hidden>
-          <p class="wortlaut">Wortlaut der drei Referate</p>
-          <p class="titel">Was wir unter Wirkungsorientierung verstehen</p>
-          <p>(Fast) alles was wir tun, wirkt auf die Bürgerinnen und Bürger sowie Unternehmen im Land. Wenn wir wirkungsorientiert vorgehen, machen wir uns bewusst, welche Wirkung wir erreichen möchten, bevor wir in die Umsetzung starten.</p>
-          <p>Für uns bedeutet Wirkungsorientierung, konsequent von einem angestrebten Zustand zu denken und zu planen und diesen transparent zu machen.</p>
-          <ul>
-            <li>Das erfordert, eine Theory of Change zu nutzen und diese konsequent in der Priorisierung von Vorhaben mitzudenken, um die Vorhaben mit dem größten (angenommenen) Nutzen im Verhältnis der erwarteten Kosten zu fokussieren.</li>
-            <li>Ermöglicht während der Umsetzung zu lernen und umzusteuern → während der Umsetzung kontinuierlich prüfen und entsprechend handeln, um das Ziel zu erreichen.</li>
-            <li>Nach Abschluss eines Vorhabens bedarf es der Überprüfung, ob die ursprünglichen Ziele erreicht wurden (oder nicht) und was daraus für die Zukunft gelernt wird.</li>
-            <li>Sie hilft dabei, einen Konsens der Akteure zu schaffen.</li>
-            <li>Ist eine Summe verschiedener Bausteine und Methodiken, die unterschiedlich zum Einsatz kommen.</li>
-          </ul>
-        </div>
-      </div>
     </section>
 
     <section id="kreislauf" class="kreis-wrap">
@@ -332,7 +316,6 @@
       knopf.querySelector('.text').textContent = offen ? auf : zu;
     });
   }
-  klapp($('def-weg'), 'Die ausführliche Definition', 'Definition wieder schließen');
 
   var knoepfe = [].slice.call(document.querySelectorAll('.begriff button'));
   knoepfe.forEach(function (k) {

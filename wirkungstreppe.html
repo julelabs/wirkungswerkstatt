@@ -74,6 +74,8 @@
     .ebene { grid-column: auto !important; padding: 0; }
     .ebene::before { display: none; }
   }
+  .hinweis-oeffentlich { max-width: 46em; padding: clamp(22px, 2.4vw, 30px); background: var(--blau-10); border-radius: 14px; color: var(--fg); text-wrap: pretty; }
+  .ueberblick main > .hinweis-oeffentlich + section { padding-top: clamp(28px, 3vw, 40px); }
 </style>
 </head>
 <body class="ueberblick">
@@ -81,7 +83,7 @@
 
   <header class="top">
     <a class="weg" href="./"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span><span class="text">Startseite</span></a>
-    <p class="kontakt"><a class="weg" href="wer-macht-was.html"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10h-8l-4.5 3.5v-3.5H5z"/></svg></span><span class="text">Wer macht was?</span></a></p>
+    <p class="kontakt">Anschauungsbeispiel, kein Angebot einer Behörde</p>
   </header>
 
   <main>
@@ -197,6 +199,8 @@
       </div>
     </section>
 
+    <div class="hinweis-oeffentlich" role="note"><p>Hier läuft nur die Vorarbeit als Vorschau. Das ganze Werkzeug (Antworten sortieren, Treppe prüfen, Karten für den Workshop drucken) läuft nicht auf dieser öffentlichen Seite. Wer es nutzen möchte, kann es auf eigener interner Architektur bereitstellen, zum Beispiel in SharePoint.</p></div>
+
     <section id="vorgehen">
       <svg class="abschnitt-zeichen strich" viewBox="0 0 64 64" aria-hidden="true"><circle cx="10" cy="32" r="5"/><path d="M15 32h12"/><circle cx="32" cy="32" r="5"/><path d="M37 32h12"/><circle class="akzent" cx="54" cy="32" r="5"/></svg>
       <h2>So geht ihr vor</h2>
@@ -246,7 +250,7 @@
   var STUFEN = ['Was stecken wir hinein?', 'Was machen wir?', 'Hört unsere Zielgruppe davon?', 'Macht die Zielgruppe mit?', 'Weiß die Zielgruppe, wie es geht?',
                 'Macht die Zielgruppe es anders?', 'Ändert sich die Lage der Zielgruppe?', 'Wozu trägt das gesell&shy;schaftlich bei?'];
 
-  var EBENEN = [['Input', 'Was wir hinein&shy;stecken.', 0, 0], ['Output', 'Was wir liefern.', 1, 3], ['Outcome', 'Was sich bei der Zielgruppe verändert.', 4, 6], ['Impact', 'Die Wirkungsfelder des <a class="leise-link" href="wirkungsfelder.html">Hauses</a>.', 7, 7]];
+  var EBENEN = [['Input', 'Was wir hinein&shy;stecken.', 0, 0], ['Output', 'Was wir liefern.', 1, 3], ['Outcome', 'Was sich bei der Zielgruppe verändert.', 4, 6], ['Impact', 'Wozu das darüber hinaus beiträgt.', 7, 7]];
 
   var g = { fuss: 150, hoch: 360, boden: 350, erste: 30, stieg: 30 };
   var B = 90, x = function (i) { return g.fuss + i * B; }, y = function (i) { return g.boden - g.erste - i * g.stieg; };
@@ -259,13 +263,11 @@
     '<svg class="strich" viewBox="0 0 1000 ' + g.hoch + '" preserveAspectRatio="none" aria-hidden="true"><path d="' + d + '"/>' +
     '<path class="gestrichelt" d="' + oben + '"/><path d="' + rest + '"/>' +
     '<path d="M' + fx + ' ' + fy + 'V' + (fy - 64) + '"/><path class="akzent fahne" d="M' + fx + ' ' + (fy - 62) + 'l34 12-34 12z"/></svg>' +
-    '<a class="fahne-link" href="wirkungsfelder.html" aria-label="Zu den Wirkungsfeldern des Hauses" style="left:' + (fx - 8) / 10 + '%;width:' + 5 + '%;top:' + ((fy - 70) / g.hoch * 100) + '%;height:' + (34 / g.hoch * 100) + '%"></a>' +
     '<ol class="stufen" aria-label="Die acht Stufen">';
   STUFEN.forEach(function (f, i) {
     var oberste = i === 7;
     h += '<li class="stufe' + (oberste ? ' oben' : '') + '" style="left:' + (x(i) / 10) + '%;width:' + (B / 10) + '%;bottom:' + ((g.hoch - y(i)) / g.hoch * 100) + '%">' +
-      (oberste ? '<a class="oben-link" href="wirkungsfelder.html"><span class="frage">' + f + '</span><span class="sr"> Zu den Wirkungsfeldern des Hauses</span>' +
-        '<span class="kreis" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>'
+      (oberste ? '<span class="frage">' + f + '</span>'
         : '<span class="nr">' + i + '</span><span class="frage">' + f + '</span>') + '</li>';
   });
   h += '</ol>';
