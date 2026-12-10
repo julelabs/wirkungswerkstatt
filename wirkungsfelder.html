@@ -128,17 +128,20 @@
   var oeffentlich = !W.felder.every(function (f) { return f.text && f.text.length; });
   if (oeffentlich) document.body.classList.add('nur-kacheln');
   document.getElementById('kacheln').innerHTML = W.felder.map(function (f) {
-    var innen = zeichnung(f) + '<p class="wirkfeld">Wirkfeld ' + f.buchstabe + '</p>' +
+    var innen = zeichnung(f) + '<p class="wirkfeld">Wirkungsfeld ' + f.buchstabe + '</p>' +
       '<h2>' + esc(f.name) + '</h2><p>' + esc(f.versprechen) + '.</p>';
     return oeffentlich
       ? '<li><div class="kachel ohne-link" id="' + f.schluessel + '">' + innen + '<span class="hin folgt">Text folgt</span></div></li>'
       : '<li><a class="kachel" href="#' + f.schluessel + '">' + innen + '<span class="hin">Lesen ' + PFEIL + '</span></a></li>';
   }).join('');
 
-  var h = oeffentlich ? '' : W.felder.map(function (f) {
+  var rahmen = oeffentlich ? '' : [W.herkommen, W.worum].filter(Boolean).map(function (r) {
+    return '<section class="rahmen"><h2>' + esc(r.titel) + '</h2>' + r.text.map(function (t) { return '<p class="absatz">' + esc(t) + '</p>'; }).join('') + '</section>';
+  }).join('');
+  var h = oeffentlich ? '' : rahmen + W.felder.map(function (f) {
     return '<section class="wirkungsfeld" id="' + f.schluessel + '" aria-labelledby="t-' + f.schluessel + '">' +
       zeichnung(f) +
-      '<p class="wirkfeld">Wirkfeld ' + f.buchstabe + '</p>' +
+      '<p class="wirkfeld">Wirkungsfeld ' + f.buchstabe + '</p>' +
       '<h2 id="t-' + f.schluessel + '">' + esc(f.name) + '</h2>' +
       '<p class="aussage">' + esc(f.versprechen) + '.</p>' +
       '<div class="text">' + f.text.map(function (t) { return '<p class="absatz">' + esc(t) + '</p>'; }).join('') + '</div>' +

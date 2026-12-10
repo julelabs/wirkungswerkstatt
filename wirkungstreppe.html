@@ -11,6 +11,8 @@
 
   .start { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 24px; }
   .start .zeit { font-size: 15px; color: var(--fg-muted); }
+
+  .fuer-wen { margin-top: 12px; font-size: 17.5px; color: var(--fg-2); }
   .haupt { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 15px; line-height: 1.3; color: var(--weiss); background: var(--blau); border-radius: 999px; padding: 14px 26px; text-decoration: none; white-space: nowrap; transition: box-shadow .3s var(--ease); }
   .haupt svg { width: 17px; height: 17px; stroke: var(--weiss); transition: transform .3s var(--ease); }
   .haupt:hover { box-shadow: 0 14px 30px rgba(54,52,157,.22); }
@@ -88,6 +90,8 @@
       <div>
         <h1>Was bewirkt euer Vorhaben?</h1>
         <p class="kopfsatz">Die Wirkungstreppe zerlegt den Weg von dem, was ihr tut, bis zu dem, was es bewirkt, in Stufen, die ihr gemeinsam nacheinander durchdenken könnt.</p>
+
+        <p class="fuer-wen">Für Teams, die ein Vorhaben planen oder umsetzen.</p>
         <div class="start"><a class="haupt" href="vorarbeit.html">Vorarbeit starten <svg class="strich" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><span class="zeit">etwa 15 Minuten</span></div>
       </div>
       <div class="bild">
@@ -196,15 +200,16 @@
     <section id="vorgehen">
       <svg class="abschnitt-zeichen strich" viewBox="0 0 64 64" aria-hidden="true"><circle cx="10" cy="32" r="5"/><path d="M15 32h12"/><circle cx="32" cy="32" r="5"/><path d="M37 32h12"/><circle class="akzent" cx="54" cy="32" r="5"/></svg>
       <h2>So geht ihr vor</h2>
+      <p class="absatz">Mitmachen kann jedes Team, das ein Vorhaben verantwortet: wer es leitet und wer es umsetzt. Meist habt ihr vorher schon mit dem Stab gesprochen.</p>
       <ol class="kette vorgehen" role="list">
         <li>
           <h3 class="themenwort">Vorarbeit</h3>
-          <p class="satz">Ihr beantwortet vier Fragen zu eurem Vorhaben. Daraus bereitet die Wirkungswerkstatt euren Workshop vor.</p>
+          <p class="satz">Ihr beantwortet vier Fragen zu eurem Vorhaben und schickt die Antworten an den Stab.</p>
           <div class="dazu-zeile"><div class="start"><a class="haupt" href="vorarbeit.html">Vorarbeit starten <svg class="strich" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a><span class="zeit">etwa 15 Minuten</span></div></div>
         </li>
         <li>
           <h3 class="themenwort">Vorbereitung</h3>
-          <p class="satz">Die Wirkungswerkstatt ordnet eure Antworten den Stufen der Treppe zu und ergänzt, was sie aus dem Reporting schon weiß. Dann meldet sie sich für einen Termin.</p>
+          <p class="satz">Der Stab ordnet eure Antworten den Stufen der Treppe zu und ergänzt, was er aus dem Reporting schon weiß. Dann meldet er sich bei euch für den Workshop.</p>
           <div class="dazu-zeile"></div>
         </li>
         <li>
@@ -239,7 +244,7 @@
   'use strict';
 
   var STUFEN = ['Was stecken wir hinein?', 'Was machen wir?', 'Hört unsere Zielgruppe davon?', 'Macht die Zielgruppe mit?', 'Weiß die Zielgruppe, wie es geht?',
-                'Macht die Zielgruppe es anders?', 'Hat die Zielgruppe etwas davon?', 'Wozu trägt das bei?'];
+                'Macht die Zielgruppe es anders?', 'Ändert sich die Lage der Zielgruppe?', 'Wozu trägt das gesell&shy;schaftlich bei?'];
 
   var EBENEN = [['Input', 'Was wir hinein&shy;stecken.', 0, 0], ['Output', 'Was wir liefern.', 1, 3], ['Outcome', 'Was sich bei der Zielgruppe verändert.', 4, 6], ['Impact', 'Die Wirkungsfelder des <a class="leise-link" href="wirkungsfelder.html">Hauses</a>.', 7, 7]];
 

@@ -16,6 +16,7 @@
   .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px 48px; padding-top: clamp(28px, 5vw, 64px); padding-bottom: clamp(30px, 5vw, 60px); }
   h1 { font-size: clamp(38px, 5.4vw, 62px); margin-bottom: 18px; text-wrap: balance; }
   .lead { color: var(--fg-2); font-size: clamp(18px, 1.9vw, 21px); text-wrap: pretty; }
+  .lead + .lead { margin-top: 6px; }
   .lead a { color: var(--blau); text-decoration-thickness: 1.5px; text-underline-offset: 4px; }
   .lead a:hover { text-decoration-thickness: 2.5px; }
   .lead a:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; border-radius: 4px; }
@@ -69,6 +70,8 @@
       <div>
         <h1 id="frage">Was braucht ihr gerade?</h1>
         <p class="lead">Neu hier? Fangt bei den <a href="grundlagen.html">Grundlagen</a> an.</p>
+
+        <p class="lead">Wohin das Haus will, zeigen die <a href="wirkungsfelder.html">Wirkungsfelder</a>.</p>
       </div>
       <div class="bild">
         <svg class="strich" viewBox="0 0 520 290" aria-hidden="true">
@@ -141,7 +144,7 @@
   </main>
 
   <footer class="fuss">
-    <p>Gemeinsam getragen von Stabsstelle und Modernisierungsprogramm (Platzhalter).</p>
+    <p>Getragen vom Stab, mit Unterstützung der Modernisierungsagenda.</p>
     <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · Entwurf</p>
   </footer>
 

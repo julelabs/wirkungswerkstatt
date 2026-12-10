@@ -7,6 +7,10 @@
 <title>Wer macht was? (Entwurf)</title>
 <link rel="stylesheet" href="gemeinsam.css">
 <link rel="stylesheet" href="unterseiten.css">
+<style>
+
+  .karte .weg .text { margin-top: 0; }
+</style>
 </head>
 <body>
 <div class="blatt">
@@ -19,12 +23,12 @@
   <div class="hero">
     <div>
       <h1>Wer macht was?</h1>
-      <p class="unter">Zwei Einheiten tragen diese Seite gemeinsam. Hier steht, wen ihr wofür ansprecht.</p>
+
+      <p class="unter">Getragen vom Stab, mit Unterstützung der Modernisierungsagenda. Hier steht, wen ihr wofür ansprecht.</p>
     </div>
     <div class="bild">
-      <svg class="strich" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="23" cy="32" r="17"/><circle cx="41" cy="32" r="17"/><circle class="akzent" cx="32" cy="32" r="5"/>
-      </svg>
+
+      <svg class="strich" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8v50M22 58h20"/><path class="akzent" d="M32 13h17l6 6.5-6 6.5H32z"/><path d="M32 31H15l-6 6.5 6 6.5h17"/></svg>
     </div>
   </div>
 
@@ -32,7 +36,7 @@
     <section>
       <div class="zwei">
         <div class="karte">
-          <h2>Stabsstelle</h2>
+          <h2>Stab</h2>
           <p class="feld">Zuständig für</p>
           <p class="ph">Wofür die Einheit zuständig ist, in einem Satz.</p>
           <p class="feld">Ansprechperson</p>
@@ -44,14 +48,13 @@
           <p class="ph">Wofür die Einheit zuständig ist, in einem Satz.</p>
           <p class="feld">Ansprechperson</p>
           <p class="ph">Name und Postfach</p>
+
+          <p class="feld">Mehr dazu</p>
+          <p class="text"><a class="weg" href="https://www.plattform-staatsmodernisierung.de"><span class="kreis"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></span><span class="text">Plattform Staatsmodernisierung</span><span class="sr"> (externe Seite)</span></a></p>
         </div>
       </div>
     </section>
 
-    <section>
-      <h2>Ein Thema fehlt?</h2>
-      <p class="aussage ph">Ein Satz dazu, wie man sich meldet, und das gemeinsame Postfach.</p>
-    </section>
   </main>
 
   <div class="weiter-zone">

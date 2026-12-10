@@ -15,6 +15,8 @@
   #beispiel .ausschnitt .absatz:first-of-type { margin-top: 12px; }
   #beispiel .kette-bricht { margin-top: 24px; }
 
+  @media (min-width: 861px) { .kette.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 24px; } }
+
   .fragen { list-style: none; display: grid; gap: 18px; }
   .unterteil > .themenwort { margin-bottom: 0; }
   .buehne .schluss { margin-top: 24px; }
@@ -79,12 +81,18 @@
 
     <section id="beispiel">
       <svg class="abschnitt-zeichen strich" viewBox="0 0 64 64" aria-hidden="true"><circle cx="12" cy="48" r="6"/><path d="M16.7 44.3l10.6-8.6"/><circle cx="32" cy="32" r="6"/><path d="M36.7 28.3l10.6-8.6"/><circle class="akzent" cx="52" cy="16" r="6"/></svg>
-      <h2>Ein Vorhaben, drei Indikatoren</h2>
+      <h2>Ein Vorhaben, vier Indikatoren</h2>
 
       <p class="absatz">Ein Förderprogramm des Bundes führt einen Online-Antrag für kleine Unternehmen ein.</p>
-      <p class="absatz">An diesem Beispiel seht ihr, was Output-, Outcome- und Impact-Indikatoren jeweils zeigen, und warum keiner von ihnen allein die ganze Wirkungskette erklärt.</p>
+      <p class="absatz">An diesem Beispiel seht ihr, was Input-, Output-, Outcome- und Impact-Indikatoren jeweils zeigen, und warum keiner von ihnen allein die ganze Wirkungskette erklärt.</p>
       <div class="buehne">
-    <ol class="kette" role="list" style="--zeilen: 3">
+
+    <ol class="kette vier" role="list" style="--zeilen: 3">
+          <li>
+            <h3 class="themenwort">Input</h3>
+            <p class="deutsch">Was wir hineinstecken.</p>
+            <p class="frage">Wie viel Geld und wie viele Stellen fließen in den Online-Antrag?</p>
+          </li>
           <li>
             <h3 class="themenwort">Output</h3>
             <p class="deutsch">Was wir liefern.</p>
@@ -105,6 +113,7 @@
       <div class="ausschnitt">
         <h3 class="themenwort">Ein Indikator zeigt immer nur einen Ausschnitt</h3>
         <p class="absatz">Ein einzelner Indikator belegt fast nie Wirkung. Erst mehrere Beobachtungen entlang der Wirkungskette ergeben ein belastbares Bild.</p>
+        <p class="absatz">Ein <b>Input-Indikator</b> zeigt, was ihr einsetzt: Geld, Stellen, Zeit. Über Wirkung sagt er allein nichts. Die ziel- und wirkungsorientierte Haushaltsführung fragt diese Werte aber ab, und zusammen mit den anderen Ebenen zeigen sie, was eine Wirkung kostet.</p>
         <p class="absatz">Ein <b>Output-Indikator</b> zeigt euch, ob das Angebot tatsächlich genutzt wird: hier also, wie viele Unternehmen sich registrieren und einen Antrag stellen. Ob der Antrag für sie auch funktioniert, sagt das allein noch nicht.</p>
         <p class="absatz">Ein <b>Outcome-Indikator</b> zeigt, was sich bei der Zielgruppe verändert, zum Beispiel, ob mehr Anträge vollständig eingehen. Daran könnt ihr erkennen, ob ihr auf dem richtigen Weg seid und wo ihr gegebenenfalls nachsteuern müsst.</p>
         <p class="absatz">Beim <b>Impact</b> wird der Zusammenhang weiter: Ob Fördergeld insgesamt schneller bei Unternehmen ankommt, hängt nicht nur vom Online-Antrag ab. Hier geht es deshalb weniger um einen eindeutigen Nachweis als darum, euren Beitrag plausibel zu machen und zu beobachten, ob sich die Entwicklung in die gewünschte Richtung bewegt.</p>
